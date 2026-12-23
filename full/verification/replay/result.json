@@ -1,0 +1,54 @@
+{
+  "source_repository": "https://github.com/andrewgcodes/cyclic-gowers-preprint",
+  "original_source_commit": "fc733a18b44d595b549d77b50ec0f9aea26522a6",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_packages": {
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+  },
+  "pfr": "7d6404b79b11b1a89dd1b6f997a10b14c208c4ed",
+  "project_sources": 5032,
+  "pfr_sources": 49,
+  "generated_import_root": "ReviewAll",
+  "terminal_imports": 53,
+  "compile_exit": 0,
+  "source_axiom_reports": 9560,
+  "declaration_inventory": "Checked 60604 constants including 45353 theorems in 5081 modules",
+  "distinct_theorem_names": 45353,
+  "distinct_constant_names": 60604,
+  "alternate_proofs_checked": 6,
+  "inspector_exit": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "kernel_command": "leanchecker -v --fresh ReviewAll",
+  "kernel_exit": 0,
+  "combined_object_manifest_sha256": "6885d869069af6607cbafdf0b84829d5ae7ea23a89db3193a1603e065a103cc0",
+  "binary_sha256": {
+    "lean": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+    "leanchecker": "9b9a22ecb11e8e5962ddfa09ed547851e599495e7eeb5eba2ee82ccf5ec930a1"
+  },
+  "additional_modules": {
+    "DirectRank": "f406df60cc272470049103749de96a4a47b58c9c5940aeb4232816001a4ae2db",
+    "ReadTheorem": "7b7390979a282ca5fb96deed290596c5ff3e69986346c3f9b8b87536f83ec123",
+    "CubeDual": "5855cb3aaca026b15d29f7aa51cf4448775cf1ca1fb7e1df92256f9d36322279"
+  },
+  "sha256": {
+    "ReviewAll.lean": "4f6ad4fc8ed187e7b1080f7a06a280b25603a33be75070672faad43fe8f1aaa5",
+    "modules.txt": "abd666def4f5d063d26cfda0e5f2475474c8f0350758764fdf4d7b40b1201236",
+    "alternate-proofs.tsv": "d29b1a068b08b0321c98142751633cf51840267305442c35046c48bfcee2fac5",
+    "ReviewAll.fresh": "6e8accac35b46179018cbbad1ab8fba051fb878efece6e9ceb37a538e5bc1688",
+    "inspect.log": "12e85c32036aeec70bfc3c102c0808312b8e6bfb583f8e20d2ac7f21165ff1fa",
+    "audited.tsv": "40718d189855460de8a9cfcee02cacc73456e1ecb7d07fc2820f26c249960dbe",
+    "reachable.tsv": "810fc1cb6d828871b18158f285c193900ac840d6fef37a3d103eb92def069e6f",
+    "references.jsonl.gz": "bf27d1b62d38b0fa282dadb3bac8987aa43686e5fba9cfedb3b9da4a6a6fec8c"
+  }
+}

@@ -1,0 +1,4 @@
+'Cyclic.Gowers.convolution_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Gowers.convolution_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Gowers.CubeBall.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Gowers.CubeBall.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

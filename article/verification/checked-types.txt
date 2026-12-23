@@ -1,0 +1,500 @@
+theorem Cyclic.Orders.optimal (s : Nat) (hs : LE.le (OfNat.ofNat 2) s) :
+  Exists
+    (fun (C : Nat) =>
+    Exists
+      (fun (B : Real → Real) =>
+      And (LE.le (OfNat.ofNat 1) C)
+        (And (forall (δ : Real), LE.le (OfNat.ofNat 1) (B δ))
+          (forall (N : Nat) [inst._@.OrdersStatements.78552692._hygCtx._hyg.56 : NeZero N] (δ : Real),
+          LT.lt (OfNat.ofNat 0) δ → (forall (f : ZMod N → Complex),
+          (forall (x : ZMod N), LE.le (Norm.norm (f x)) (OfNat.ofNat 1)) → LE.le δ (Cyclic.Gowers.U s f) → Exists
+            (fun (d : Nat) =>
+            And
+              (LE.le (Nat.cast d)
+                (HMul.hMul (Nat.cast C)
+                  (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) (HSub.hSub s (OfNat.ofNat 2)))))
+              (Exists
+                (fun (G : Cyclic.Orders.Nil.Model d) =>
+                And (Eq (Cyclic.Orders.Nil.Model.step G) (HSub.hSub s (OfNat.ofNat 1)))
+                  (And (Cyclic.Orders.Nil.Model.Realized G)
+                    (And (Cyclic.Orders.Nil.Model.Rationality G (OfNat.ofNat 1))
+                      (And (Cyclic.Orders.Nil.Model.PresentationHeight G (OfNat.ofNat 1))
+                        (Exists
+                          (fun (a : Cyclic.Orders.Nil.Model.Point G) =>
+                          And (Membership.mem (Cyclic.Orders.Nil.Model.lattice G) (HPow.hPow a N))
+                            (And
+                              (forall (i : Nat),
+                              LT.lt (OfNat.ofNat 0) i → LT.lt i N → Not
+                                (Membership.mem (Cyclic.Orders.Nil.Model.lattice G) (HPow.hPow a i)))
+                              (Exists
+                                (fun (F : Cyclic.Orders.Nil.Model.Space G → Complex) =>
+                                Exists
+                                  (fun (L : NNReal) =>
+                                  And (LE.le (NNReal.toReal L) (B δ))
+                                    (And
+                                      (forall (x : Cyclic.Orders.Nil.Model.Space G),
+                                      LE.le (Norm.norm (F x)) (OfNat.ofNat 1))
+                                      (And (LipschitzWith L F)
+                                        (And (Cyclic.Orders.Nil.Model.WordLipschitz G L F)
+                                          (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+                                            (Norm.norm
+                                              (Finset.expect Finset.univ
+                                                (fun (x : ZMod N) =>
+                                                HMul.hMul (f x)
+                                                  (DFunLike.coe (starRingEnd Complex)
+                                                    (F
+                                                      (QuotientGroup.mk
+                                                        (HPow.hPow a (ZMod.val x))))))))))))))))))))))))))))) :=
+  _
+
+theorem Cyclic.Orders.Nil.Malcev.minimum (s : Nat) (hs : LE.le (OfNat.ofNat 2) s) :
+  IsLeast (Set.ofPred (fun (e : Real) => Cyclic.Orders.Nil.Malcev.Attainable s e))
+    (Nat.cast (HSub.hSub s (OfNat.ofNat 2))) :=
+  _
+
+theorem Cyclic.Orders.Nil.Malcev.traditional_lower (s : Nat) (hs : LE.le (OfNat.ofNat 3) s) :
+  forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → LE.le δ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → Exists
+    (fun (f : Cyclic.Orders.Nil.Lower.Family) =>
+    And
+      (forall (p : Nat) [inst._@.OrdersLowerUniform.2349723297._hygCtx._hyg.73 : NeZero p] (x : ZMod p),
+      Eq (Norm.norm (f p x)) (OfNat.ofNat 1))
+      (And
+        (forall (p : Nat) [inst._@.OrdersLower.433933401._hygCtx._hyg.64 : NeZero p],
+        LE.le δ (Cyclic.Gowers.U s (f p)))
+        (forall (k M : Nat) (L : NNReal) (η : Real),
+        LT.lt (OfNat.ofNat 0) η → Exists
+          (fun (R : Nat) =>
+          forall (p : Nat) [inst._@.OrdersMalcevTraditional.4265406960._hygCtx._hyg.110 : NeZero p],
+          Nat.Prime p → LE.le R p → (forall {d : Nat} {H E : Type 0}
+            [inst._@.OrdersMalcevTraditional.4265406960._hygCtx._hyg.129 : Group H]
+            [inst._@.OrdersMalcevTraditional.4265406960._hygCtx._hyg.132 : NormedAddCommGroup E]
+            [inst._@.OrdersMalcevTraditional.4265406960._hygCtx._hyg.135 : NormedSpace Real E]
+            [inst._@.OrdersMalcevTraditional.4265406960._hygCtx._hyg.141 : TopologicalSpace H]
+            [inst._@.OrdersMalcevTraditional.4265406960._hygCtx._hyg.144 : ChartedSpace E H]
+            [inst._@.OrdersMalcevTraditional.4265406960._hygCtx._hyg.148 :
+              LieGroup (modelWithCornersSelf Real E) (WithTop.some Top.top) H] (P : Cyclic.Orders.Nil.Malcev.Frame d H),
+          LE.le (Cyclic.Orders.Nil.Malcev.Frame.step P) k → ContMDiff (modelWithCornersSelf Real (Cyclic.Coord.Vec d))
+              (modelWithCornersSelf Real E) (WithTop.some Top.top)
+              (DFunLike.coe (Cyclic.Orders.Nil.Malcev.Frame.chart P)) →
+          ContMDiff (modelWithCornersSelf Real E) (modelWithCornersSelf Real (Cyclic.Coord.Vec d))
+              (WithTop.some Top.top) (DFunLike.coe (Equiv.symm (Cyclic.Orders.Nil.Malcev.Frame.chart P))) →
+          Or
+              (Exists
+                (fun (b : Module.Basis (Fin d) Real (GroupLieAlgebra (modelWithCornersSelf Real E) H)) =>
+                And (forall (i : Fin d), Eq (DFunLike.coe b i) (Cyclic.Orders.Nil.Malcev.Frame.tangent P i))
+                  (forall (i j l : Fin d),
+                  Cyclic.Orders.Nil.Model.RatHeight M
+                    (DFunLike.coe
+                      (DFunLike.coe (Module.Basis.repr b) (Bracket.bracket (DFunLike.coe b i) (DFunLike.coe b j))) l))))
+              (Or (Cyclic.Orders.Nil.Malcev.Frame.LeftHeight P M) (Cyclic.Orders.Nil.Malcev.Frame.RightHeight P M)) →
+          (forall (F : HasQuotient.Quotient H (Cyclic.Orders.Nil.Malcev.Frame.lattice P) → Complex),
+          (forall (x : HasQuotient.Quotient H (Cyclic.Orders.Nil.Malcev.Frame.lattice P)),
+            LE.le (Norm.norm (F x)) (OfNat.ofNat 1)) →
+          Cyclic.Orders.Nil.Malcev.Frame.PullLip P L F → And
+            (forall (g : Int → H),
+            Or (Cyclic.Orders.Nil.Malcev.Directions.Poly Cyclic.Orders.Nil.Malcev.integers P (OfNat.ofNat 0) g)
+                (Cyclic.Orders.Nil.Malcev.MapsCubes (Cyclic.Orders.Nil.Malcev.Frame.layer P) g) →
+            LE.le η
+                (Norm.norm
+                  (Finset.expect Finset.univ
+                    (fun (x : ZMod p) => HMul.hMul (f p x) (F (QuotientGroup.mk (g (Nat.cast (ZMod.val x)))))))) →
+            LE.le
+              (HMul.hMul (Cyclic.Orders.Nil.Lower.scale (HSub.hSub s (OfNat.ofNat 2)))
+                (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) (HSub.hSub s (OfNat.ofNat 2))))
+              (Nat.cast d))
+            (forall (g : ZMod p → HasQuotient.Quotient H (Cyclic.Orders.Nil.Malcev.Frame.lattice P)),
+            Cyclic.Orders.Nil.Malcev.Morphism (Cyclic.Orders.Nil.Malcev.Frame.layer P)
+                (Cyclic.Orders.Nil.Malcev.Frame.lattice P) g →
+            LE.le η (Norm.norm (Finset.expect Finset.univ (fun (x : ZMod p) => HMul.hMul (f p x) (F (g x))))) → LE.le
+              (HMul.hMul (Cyclic.Orders.Nil.Lower.scale (HSub.hSub s (OfNat.ofNat 2)))
+                (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) (HSub.hSub s (OfNat.ofNat 2))))
+              (Nat.cast d)))))))) :=
+  _
+
+theorem Cyclic.Orders.sharp_projection (s : Nat) (hs : LE.le (OfNat.ofNat 2) s) :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall {d : Nat} (G : Cyclic.Orders.Nil.Model d),
+      Eq (Cyclic.Orders.Nil.Model.step G) (HSub.hSub s (OfNat.ofNat 1)) → (forall (δ : Real),
+      LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfNat.ofNat 1) → (forall (f :
+          Cyclic.Orders.Nil.Model.Space G → Complex),
+      MeasureTheory.AEStronglyMeasurable f (Cyclic.Orders.Nil.Model.haar G) → Filter.Eventually
+          (fun (x : Cyclic.Orders.Nil.Model.Space G) => LE.le (Norm.norm (f x)) (OfNat.ofNat 1))
+          (MeasureTheory.ae (Cyclic.Orders.Nil.Model.haar G)) →
+      LE.le (HPow.hPow δ (HPow.hPow (OfNat.ofNat 2) s)) (Norm.norm (Cyclic.Orders.Nil.Model.meanCube G s f)) → Exists
+        (fun (K : Subgroup (Cyclic.Orders.Nil.Model.Point G)) =>
+        Exists
+          (fun (x._@.OrdersProjection.2196836613._hygCtx._hyg.141 : Subgroup.Normal K) =>
+          Exists
+            (fun (W : Submodule Rat (Cyclic.Sharp.VecQ d)) =>
+            And (Cyclic.Orders.Nil.Model.ideal G W)
+              (And (IsClosed (SetLike.coe K))
+                (And (IsConnected (SetLike.coe K))
+                  (And
+                    (CompactSpace
+                      (HasQuotient.Quotient (Subtype (fun (x : Cyclic.Orders.Nil.Model.Point G) => Membership.mem K x))
+                        (Subgroup.comap (Subgroup.subtype K) (Cyclic.Orders.Nil.Model.lattice G))))
+                    (And
+                      (DiscreteTopology
+                        (Subtype
+                          (fun (x : HasQuotient.Quotient (Cyclic.Orders.Nil.Model.Point G) K) =>
+                          Membership.mem (Cyclic.Orders.Nil.quotientLattice G K) x)))
+                      (And
+                        (CompactSpace
+                          (HasQuotient.Quotient (HasQuotient.Quotient (Cyclic.Orders.Nil.Model.Point G) K)
+                            (Cyclic.Orders.Nil.quotientLattice G K)))
+                        (And (Continuous (Cyclic.Orders.Nil.quotientProj G K))
+                          (And (Function.Surjective (Cyclic.Orders.Nil.quotientProj G K))
+                            (And
+                              (forall (x : Cyclic.Coord.Vec d),
+                              Iff (Membership.mem K (DFunLike.coe (Cyclic.Orders.Nil.Model.ofVec G) x))
+                                (Membership.mem (Cyclic.Sharp.Vertical.realSpace W) (Cyclic.Orders.Nil.Model.log G x)))
+                              (And
+                                (Exists
+                                  (fun (E :
+                                      Homeomorph (HasQuotient.Quotient (Cyclic.Orders.Nil.Model.Point G) K)
+                                        (HasQuotient.Quotient (Cyclic.Coord.Vec d)
+                                          (Cyclic.Sharp.Vertical.realSpace W))) =>
+                                  forall (x : Cyclic.Coord.Vec d),
+                                  Eq
+                                    (DFunLike.coe E
+                                      (QuotientGroup.mk (DFunLike.coe (Cyclic.Orders.Nil.Model.ofVec G) x)))
+                                    (Submodule.Quotient.mk (Cyclic.Orders.Nil.Model.log G x))))
+                                (And
+                                  (Cyclic.Orders.Nil.Model.Profile G W
+                                    (fun (i : Nat) =>
+                                    Nat.floor
+                                      (HMul.hMul (Nat.cast C)
+                                        (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ))
+                                          (HSub.hSub (HSub.hSub s (OfNat.ofNat 1)) i)))))
+                                  (And
+                                    (Cyclic.Orders.Nil.Model.JointCost G W
+                                      (Nat.floor
+                                        (HMul.hMul (Nat.cast C)
+                                          (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ))
+                                            (HSub.hSub s (OfNat.ofNat 2))))))
+                                    (And
+                                      (LE.le
+                                        (Nat.cast
+                                          (Module.finrank Real
+                                            (HasQuotient.Quotient (Cyclic.Coord.Vec d)
+                                              (Cyclic.Sharp.Vertical.realSpace W))))
+                                        (HMul.hMul (Nat.cast C)
+                                          (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ))
+                                            (HSub.hSub s (OfNat.ofNat 2)))))
+                                      (And (Cyclic.Orders.Nil.Model.Factor G W)
+                                        (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+                                          (MeasureTheory.integral (Cyclic.Orders.Nil.Model.haar G)
+                                            (fun (x : Cyclic.Orders.Nil.Model.Space G) =>
+                                            HPow.hPow
+                                              (Norm.norm
+                                                (MeasureTheory.condExp (Cyclic.Orders.Nil.quotientSigma G K)
+                                                  (Cyclic.Orders.Nil.Model.haar G) f x))
+                                              (OfNat.ofNat 2)))))))))))))))))))))))) :=
+  _
+
+theorem Cyclic.Orders.torus_product_sharp (s : Nat) (hs : LE.le (OfNat.ofNat 1) s) :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall {d : Nat} {B : Type 0} [inst._@.OrdersApexSharp.1400138785._hygCtx._hyg.34 : AddCommGroup B]
+        [inst._@.OrdersApexSharp.1400138785._hygCtx._hyg.37 : Fintype B]
+        [inst._@.OrdersApexSharp.1400138785._hygCtx._hyg.40 : MeasurableSpace B]
+        [inst._@.OrdersApexSharp.1400138785._hygCtx._hyg.43 : MeasurableSingletonClass B] (δ : Real),
+      LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfNat.ofNat 1) → (forall (f : Prod (Cyclic.Sharp.Torus d) B → Complex),
+      MeasureTheory.AEStronglyMeasurable f
+          (MeasureTheory.Measure.prod (Cyclic.Sharp.haar d) (Cyclic.Orders.Toral.finiteHaar B)) →
+      Filter.Eventually (fun (x : Prod (Cyclic.Sharp.Torus d) B) => LE.le (Norm.norm (f x)) (OfNat.ofNat 1))
+          (MeasureTheory.ae (MeasureTheory.Measure.prod (Cyclic.Sharp.haar d) (Cyclic.Orders.Toral.finiteHaar B))) →
+      LE.le (HPow.hPow δ (HPow.hPow (OfNat.ofNat 2) s))
+          (Norm.norm
+            (Cyclic.Orders.Toral.avg
+              (MeasureTheory.Measure.prod (Cyclic.Sharp.haar d) (Cyclic.Orders.Toral.finiteHaar B)) s f)) →
+      Exists
+        (fun (W : Submodule Rat (Cyclic.Sharp.VecQ d)) =>
+        And
+          (LE.le (Nat.cast (Module.finrank Rat (Subtype (fun (x : Cyclic.Sharp.VecQ d) => Membership.mem W x))))
+            (HMul.hMul (Nat.cast C)
+              (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) (HSub.hSub s (OfNat.ofNat 2)))))
+          (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+            (MeasureTheory.integral (Cyclic.Orders.Toral.finiteHaar B)
+              (fun (y : B) => Cyclic.Sharp.rationalMass (fun (x : Cyclic.Sharp.Torus d) => f (Prod.mk x y)) W))))))) :=
+  _
+
+theorem Cyclic.Orders.Return.table_rank (s : Nat) : Cyclic.Orders.Return.Rank s := _
+
+theorem Cyclic.Orders.Return.rank_of_spectral_lines (J : Nat) :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall {H V : Type 0} [inst._@.DirectRank.3116004545._hygCtx._hyg.27 : AddCommGroup H]
+        [inst._@.DirectRank.3116004545._hygCtx._hyg.30 : Fintype H]
+        [inst._@.DirectRank.3116004545._hygCtx._hyg.33 : AddCommGroup V]
+        [inst._@.DirectRank.3116004545._hygCtx._hyg.36 : Module Rat V] (η : Real),
+      LT.lt (OfNat.ofNat 0) η → LE.le η (OfNat.ofNat 1) → (forall (D : Cyclic.Orders.Return.Steps J H → Prop)
+        (f : Cyclic.Orders.Return.Steps J H → V),
+      LE.le (HDiv.hDiv η (OfNat.ofNat 4)) (Cyclic.Cube.pr D) → (forall (i : Fin J)
+          (e : H → Cyclic.Orders.Return.Steps J H),
+        Cyclic.Orders.Return.Axis e i → (forall (S : H → Prop),
+        (forall (t : H), S t → D (e t)) → LE.le
+          (HPow.hPow (HMul.hMul (Cyclic.Cube.pr S) (HDiv.hDiv η (OfNat.ofNat 2))) (OfNat.ofNat 4))
+          (Cyclic.Cube.pr (Cyclic.Orders.Return.Quad S (Function.comp f e))))) →
+      Exists
+        (fun (W : Submodule Rat V) =>
+        And (Module.Finite Rat (Subtype (fun (x : V) => Membership.mem W x)))
+          (And
+            (LE.le (Nat.cast (Module.finrank Rat (Subtype (fun (x : V) => Membership.mem W x))))
+              (HMul.hMul (Nat.cast C) (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) η)) J)))
+            (LE.le (HPow.hPow (HDiv.hDiv η (OfNat.ofNat 2)) C)
+              (Cyclic.Cube.pr (fun (x : Cyclic.Orders.Return.Steps J H) => And (D x) (Membership.mem W (f x)))))))))) :=
+  _
+
+def Cyclic.Orders.Review.moment :
+  forall {N : Nat} [inst._@.ReadTheorem.1864211056._hygCtx._hyg.11 : NeZero N],
+  Nat → (ZMod N → Complex) → Complex :=
+  fun {N : Nat} [inst._@.ReadTheorem.1864211056._hygCtx._hyg.11 : NeZero N] (s : Nat) (f : ZMod N → Complex) =>
+  Finset.expect Finset.univ
+    (fun (h : Fin s → ZMod N) =>
+    Finset.expect Finset.univ
+      (fun (x : ZMod N) =>
+      Finset.prod Finset.univ
+        (fun (w : Finset (Fin s)) =>
+        ite (Eq (HMod.hMod (Finset.card w) (OfNat.ofNat 2)) (OfNat.ofNat 0))
+          (f (HAdd.hAdd x (Finset.sum w (fun (x : Fin s) => h x))))
+          (DFunLike.coe (starRingEnd Complex) (f (HAdd.hAdd x (Finset.sum w (fun (x : Fin s) => h x))))))))
+
+theorem Cyclic.Orders.Review.moment_eq :
+  forall {s N : Nat} [inst._@.ReadTheorem.3279375455._hygCtx._hyg.11 : NeZero N],
+  LT.lt (OfNat.ofNat 0) s → (forall (f : ZMod N → Complex),
+  Eq (Cyclic.Orders.Review.moment s f)
+    (Complex.ofReal (HPow.hPow (Cyclic.Gowers.U s f) (HPow.hPow (OfNat.ofNat 2) s)))) :=
+  _
+
+theorem Cyclic.Orders.Review.threshold_iff :
+  forall {s N : Nat} [inst._@.ReadTheorem.3533508504._hygCtx._hyg.11 : NeZero N],
+  LT.lt (OfNat.ofNat 0) s → (forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → (forall (f : ZMod N → Complex),
+  Iff (LE.le (HPow.hPow δ (HPow.hPow (OfNat.ofNat 2) s)) (Complex.re (Cyclic.Orders.Review.moment s f)))
+    (LE.le δ (Cyclic.Gowers.U s f)))) :=
+  _
+
+theorem Cyclic.Orders.Review.constant_one (s N : Nat) :
+  forall [inst._@.ReadTheorem.1594312664._hygCtx._hyg.20 : NeZero N],
+  Eq
+    (Cyclic.Orders.Review.moment s
+      (fun (x._@.OrdersLowerUniform.2349723297._hygCtx._hyg.185 : ZMod N) => OfNat.ofNat 1)) (OfNat.ofNat 1) :=
+  _
+
+theorem Cyclic.Orders.Review.box_in_layer :
+  forall {d : Nat} (G : Cyclic.Orders.Nil.Model d) (j : Nat) {x y : Cyclic.Coord.Vec d},
+  Cyclic.Orders.Nil.Model.level G j x → Cyclic.Orders.Nil.Model.EquivMod G x y → Cyclic.Coord.InBox y →
+  Cyclic.Orders.Nil.Model.level G j y :=
+  _
+
+theorem Cyclic.Orders.Review.layer_compact :
+  forall {d : Nat} (G : Cyclic.Orders.Nil.Model d) (j : Nat),
+  CompactSpace
+    (HasQuotient.Quotient
+      (Subtype (fun (x : Cyclic.Orders.Nil.Model.Point G) => Membership.mem (Cyclic.Orders.Nil.Model.filtration G j) x))
+      (Subgroup.comap (Subgroup.subtype (Cyclic.Orders.Nil.Model.filtration G j))
+        (Cyclic.Orders.Nil.Model.lattice G))) :=
+  _
+
+theorem Cyclic.Orders.Review.distinct_cosets :
+  forall {d N : Nat} [inst._@.ReadTheorem.3678508521._hygCtx._hyg.11 : NeZero N] (G : Cyclic.Orders.Nil.Model d)
+    (a : Cyclic.Orders.Nil.Model.Point G),
+  (forall (i : Nat),
+    LT.lt (OfNat.ofNat 0) i → LT.lt i N → Not
+      (Membership.mem (Cyclic.Orders.Nil.Model.lattice G) (HPow.hPow a i))) →
+  Function.Injective (fun (x : ZMod N) => QuotientGroup.mk (HPow.hPow a (ZMod.val x))) :=
+  _
+
+theorem Cyclic.Orders.Review.sharp_dimension (s : Nat) (hs : LE.le (OfNat.ofNat 2) s) :
+  Exists
+    (fun (C : Nat) =>
+    Exists
+      (fun (B : Real → Real) =>
+      And (LE.le (OfNat.ofNat 1) C)
+        (And (forall (δ : Real), LE.le (OfNat.ofNat 1) (B δ))
+          (forall (N : Nat) [inst._@.ReadTheorem.3558663301._hygCtx._hyg.71 : NeZero N] (δ : Real),
+          LT.lt (OfNat.ofNat 0) δ → (forall (f : ZMod N → Complex),
+          (forall (x : ZMod N), LE.le (Norm.norm (f x)) (OfNat.ofNat 1)) → LE.le
+              (HPow.hPow δ (HPow.hPow (OfNat.ofNat 2) s)) (Complex.re (Cyclic.Orders.Review.moment s f)) →
+          Exists
+            (fun (d : Nat) =>
+            And
+              (LE.le (Nat.cast d)
+                (HMul.hMul (Nat.cast C)
+                  (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) (HSub.hSub s (OfNat.ofNat 2)))))
+              (Exists
+                (fun (G : Cyclic.Orders.Nil.Model d) =>
+                And (Eq (Cyclic.Orders.Nil.Model.step G) (HSub.hSub s (OfNat.ofNat 1)))
+                  (And (Cyclic.Orders.Nil.Model.Realized G)
+                    (And
+                      (forall (j : Nat),
+                      CompactSpace
+                        (HasQuotient.Quotient
+                          (Subtype
+                            (fun (x : Cyclic.Orders.Nil.Model.Point G) =>
+                            Membership.mem (Cyclic.Orders.Nil.Model.filtration G j) x))
+                          (Subgroup.comap (Subgroup.subtype (Cyclic.Orders.Nil.Model.filtration G j))
+                            (Cyclic.Orders.Nil.Model.lattice G))))
+                      (And (Cyclic.Orders.Nil.Model.Rationality G (OfNat.ofNat 1))
+                        (And (Cyclic.Orders.Nil.Model.PresentationHeight G (OfNat.ofNat 1))
+                          (Exists
+                            (fun (a : Cyclic.Orders.Nil.Model.Point G) =>
+                            And (Membership.mem (Cyclic.Orders.Nil.Model.lattice G) (HPow.hPow a N))
+                              (And
+                                (Function.Injective (fun (x : ZMod N) => QuotientGroup.mk (HPow.hPow a (ZMod.val x))))
+                                (Exists
+                                  (fun (F : Cyclic.Orders.Nil.Model.Space G → Complex) =>
+                                  Exists
+                                    (fun (L : NNReal) =>
+                                    And (LE.le (NNReal.toReal L) (B δ))
+                                      (And
+                                        (forall (x : Cyclic.Orders.Nil.Model.Space G),
+                                        LE.le (Norm.norm (F x)) (OfNat.ofNat 1))
+                                        (And (LipschitzWith L F)
+                                          (And (Cyclic.Orders.Nil.Model.WordLipschitz G L F)
+                                            (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+                                              (Norm.norm
+                                                (Finset.expect Finset.univ
+                                                  (fun (x : ZMod N) =>
+                                                  HMul.hMul (f x)
+                                                    (DFunLike.coe (starRingEnd Complex)
+                                                      (F
+                                                        (QuotientGroup.mk
+                                                          (HPow.hPow a (ZMod.val x)))))))))))))))))))))))))))))) :=
+  _
+
+theorem Cyclic.Orders.Review.sharp_exponent (s : Nat) (hs : LE.le (OfNat.ofNat 2) s) :
+  IsLeast
+    (Set.ofPred
+      (fun (e : Real) =>
+      Exists
+        (fun (C : Real) =>
+        And (LE.le (OfNat.ofNat 1) C)
+          (forall (δ : Real),
+          LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfNat.ofNat 1) → Exists
+            (fun (k : Nat) =>
+            Exists
+              (fun (M : Nat) =>
+              Exists
+                (fun (L : NNReal) =>
+                Exists
+                  (fun (η : Real) =>
+                  And (LT.lt (OfNat.ofNat 0) η)
+                    (forall (N : Nat) [inst._@.ReadTheorem.2119176099._hygCtx._hyg.116 : NeZero N]
+                      (f : ZMod N → Complex),
+                    (forall (x : ZMod N), LE.le (Norm.norm (f x)) (OfNat.ofNat 1)) → LE.le
+                        (HPow.hPow δ (HPow.hPow (OfNat.ofNat 2) s)) (Complex.re (Cyclic.Orders.Review.moment s f)) →
+                    Exists
+                      (fun (d : Nat) =>
+                      And
+                        (LE.le (Nat.cast d)
+                          (HMul.hMul C (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) e)))
+                        (Exists
+                          (fun (v : ZMod N → Complex) =>
+                          And (Cyclic.Orders.Nil.Malcev.External d k M L v)
+                            (LE.le η
+                              (Norm.norm
+                                (Finset.expect Finset.univ
+                                  (fun (x : ZMod N) =>
+                                  HMul.hMul (f x) (DFunLike.coe (starRingEnd Complex) (v x))))))))))))))))))
+    (Nat.cast (HSub.hSub s (OfNat.ofNat 2))) :=
+  _
+
+def Cyclic.Gowers.cubicConvolution :
+  forall {s : Nat} {A : Type 0} [inst._@.CubeDual.1485041328._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.CubeDual.1485041328._hygCtx._hyg.10 : Fintype A],
+  (Finset (Fin s) → A → Complex) → A → Complex :=
+  fun {s : Nat} {A : Type 0} [inst._@.CubeDual.1485041328._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.CubeDual.1485041328._hygCtx._hyg.10 : Fintype A] (F : Finset (Fin s) → A → Complex) (x : A) =>
+  Finset.expect Finset.univ
+    (fun (t : Fin s → A) =>
+    Finset.prod (Finset.erase Finset.univ EmptyCollection.emptyCollection)
+      (fun (w : Finset (Fin s)) => F w (Cyclic.Gowers.vertex t x w)))
+
+def Cyclic.Gowers.CubeBall :
+  forall {B : Type 0} [inst._@.CubeDual.3005806403._hygCtx._hyg.13 : AddCommGroup B]
+    [inst._@.CubeDual.3005806403._hygCtx._hyg.16 : Fintype B],
+  Nat → (B → Complex) → Prop :=
+  fun {B : Type 0} [inst._@.CubeDual.3005806403._hygCtx._hyg.13 : AddCommGroup B]
+    [inst._@.CubeDual.3005806403._hygCtx._hyg.16 : Fintype B] (s : Nat) (w : B → Complex) =>
+  Exists
+    (fun (m : Nat) =>
+    Exists
+      (fun (c : Fin m → Complex) =>
+      Exists
+        (fun (F : Fin m → Finset (Fin s) → B → Complex) =>
+        And (LE.le (Finset.sum Finset.univ (fun (i : Fin m) => Norm.norm (c i))) (OfNat.ofNat 1))
+          (And (forall (i : Fin m) (v : Finset (Fin s)) (x : B), LE.le (Norm.norm (F i v x)) (OfNat.ofNat 1))
+            (forall (x : B),
+            Eq (w x)
+              (Finset.sum Finset.univ
+                (fun (i : Fin m) => HMul.hMul (c i) (Cyclic.Gowers.cubicConvolution (F i) x))))))))
+
+theorem Cyclic.Gowers.convolution_bound :
+  forall {s : Nat} {A : Type 0} [inst._@.CubeDual.2362243174._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.CubeDual.2362243174._hygCtx._hyg.10 : Fintype A] (F : Finset (Fin s) → A → Complex),
+  (forall (w : Finset (Fin s)) (x : A), LE.le (Norm.norm (F w x)) (OfNat.ofNat 1)) → (forall (u : A → Complex),
+  LE.le
+    (Norm.norm
+      (Finset.expect Finset.univ
+        (fun (x : A) => HMul.hMul (u x) (DFunLike.coe (starRingEnd Complex) (Cyclic.Gowers.cubicConvolution F x)))))
+    (Cyclic.Gowers.U s u)) :=
+  _
+
+theorem Cyclic.Gowers.convolution_affine :
+  forall {s : Nat} {A B : Type 0} [inst._@.CubeDual.1979552754._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.CubeDual.1979552754._hygCtx._hyg.10 : Fintype A]
+    [inst._@.CubeDual.1979552754._hygCtx._hyg.13 : AddCommGroup B]
+    [inst._@.CubeDual.1979552754._hygCtx._hyg.16 : Fintype B] (F : Finset (Fin s) → B → Complex) (a : B)
+    (φ : AddMonoidHom A B) (x : A),
+  Eq (Cyclic.Gowers.cubicConvolution F (HAdd.hAdd a (DFunLike.coe φ x)))
+    (Finset.expect Finset.univ
+      (fun (b : Fin s → B) =>
+      Cyclic.Gowers.cubicConvolution
+        (fun (w : Finset (Fin s)) (y : A) =>
+        F w (HAdd.hAdd (HAdd.hAdd a (DFunLike.coe φ y)) (Finset.sum w (fun (i : Fin s) => b i)))) x)) :=
+  _
+
+theorem Cyclic.Gowers.CubeBall.affine :
+  forall {s : Nat} {A B : Type 0} [inst._@.CubeDual.4003880915._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.CubeDual.4003880915._hygCtx._hyg.10 : Fintype A]
+    [inst._@.CubeDual.4003880915._hygCtx._hyg.13 : AddCommGroup B]
+    [inst._@.CubeDual.4003880915._hygCtx._hyg.16 : Fintype B] {w : B → Complex},
+  Cyclic.Gowers.CubeBall s w → (forall (a : B) (φ : AddMonoidHom A B),
+  Cyclic.Gowers.CubeBall s (fun (x : A) => w (HAdd.hAdd a (DFunLike.coe φ x)))) :=
+  _
+
+theorem Cyclic.Gowers.CubeBall.bound :
+  forall {s : Nat} {A : Type 0} [inst._@.CubeDual.2518722083._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.CubeDual.2518722083._hygCtx._hyg.10 : Fintype A] {w : A → Complex},
+  Cyclic.Gowers.CubeBall s w → (forall (u : A → Complex),
+  LE.le
+    (Norm.norm (Finset.expect Finset.univ (fun (x : A) => HMul.hMul (u x) (DFunLike.coe (starRingEnd Complex) (w x)))))
+    (Cyclic.Gowers.U s u)) :=
+  _
+
+theorem Cyclic.Gowers.CubeBall.affine_bound :
+  forall {s : Nat} {A B : Type 0} [inst._@.CubeDual.595771661._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.CubeDual.595771661._hygCtx._hyg.10 : Fintype A]
+    [inst._@.CubeDual.595771661._hygCtx._hyg.13 : AddCommGroup B]
+    [inst._@.CubeDual.595771661._hygCtx._hyg.16 : Fintype B] {w : B → Complex},
+  Cyclic.Gowers.CubeBall s w → (forall (a : B) (φ : AddMonoidHom A B) (u : A → Complex),
+  LE.le
+    (Norm.norm
+      (Finset.expect Finset.univ
+        (fun (x : A) => HMul.hMul (u x) (DFunLike.coe (starRingEnd Complex) (w (HAdd.hAdd a (DFunLike.coe φ x)))))))
+    (Cyclic.Gowers.U s u)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,7 @@
+Module	Theorem
+OrdersShortRawCollect	Cyclic.Orders.Nil.Raw.collect.eq_def
+ShortSampleCover	Cyclic.Coord.Fibre.Distance.mono
+OrdersCoordLeadBasic	Cyclic.Orders.Nil.Balance.lead.eq_def
+OrdersDenomBalanceTruncate	Cyclic.Orders.Nil.Balance.lead.eq_def
+OrdersControlMalcevDiff	Cyclic.Orders.Nil.Malcev.Directions.diffs.eq_def
+OrdersControlMalcevDiff	Cyclic.Orders.Nil.Malcev.Directions.iter.eq_def

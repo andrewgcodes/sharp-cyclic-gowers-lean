@@ -1,0 +1,13 @@
+{
+  "repository": "andrewgcodes/cyclic-gowers",
+  "branch": "research/cyclic-u4",
+  "commit": "f11ab4f44c087c0d07c4880b345fedc7a1ec921b",
+  "source_trees": {
+    "proofs/cyclic-u3": "a8ddc3c50c50d1b84eca8d9a92cccb488f8e9547",
+    "proofs/cyclic-u4": "3da186af5acd7280b7c63afe7e679e461a6f8adc",
+    "proofs/cyclic-sharp": "ab2330b2f13907a37beec89192e1b564e9df2dce",
+    "proofs/cyclic-orders": "8329aba39a94a30d655d0f277f02dd9b72e6dee0"
+  },
+  "proof_files": 5054,
+  "proofs.tar.gz": "613cd231320bf3f259c6db52993bf5d0338606875b16f44c2a25dafffe3dd3b4"
+}

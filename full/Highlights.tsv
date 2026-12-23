@@ -1,0 +1,40 @@
+Result	Declaration	Source	Source line	Type listing	Line
+Theorem 1.1	Cyclic.Orders.normalized_paper	proofs/cyclic-orders/OrdersPaper.lean	11	verification/checked-types.txt	61971
+Original pairing	Cyclic.Orders.normalized	proofs/cyclic-orders/OrdersAll.lean	39	verification/checked-types.txt	62534
+Theorem 17.1(1)	Cyclic.Orders.optimal	proofs/cyclic-orders/OrdersAll.lean	51	verification/checked-types.txt	62576
+Signed basis and product pairing	Cyclic.Orders.optimal_paper	proofs/cyclic-orders/OrdersPaper.lean	27	verification/checked-types.txt	62010
+Corollary 17.2, external competitors	Cyclic.Orders.Nil.Malcev.minimum	proofs/cyclic-orders/OrdersMalcev.lean	41	verification/checked-types.txt	61667
+External to ordered comparison	Cyclic.Orders.Nil.Malcev.attainable_iff	proofs/cyclic-orders/OrdersMalcev.lean	18	verification/checked-types.txt	61672
+External smooth lower bound	Cyclic.Orders.Nil.Malcev.traditional_lower	proofs/cyclic-orders/OrdersMalcevTraditional.lean	12	verification/checked-types.txt	61607
+External family on large primes	Cyclic.Orders.Nil.Malcev.exact_family	proofs/cyclic-orders/OrdersMalcev.lean	46	verification/checked-types.txt	61678
+Ordered family on large primes	Cyclic.Orders.Nil.Lower.exact_family	proofs/cyclic-orders/OrdersLowerExact.lean	12	verification/checked-types.txt	63751
+Periodic exponent	Cyclic.Orders.minimum_exponent	proofs/cyclic-orders/OrdersAll.lean	64	verification/checked-types.txt	62625
+Polynomial segment exponent	Cyclic.Orders.minimum_segment_exponent	proofs/cyclic-orders/OrdersAll.lean	68	verification/checked-types.txt	62629
+§101, joint through order four	Cyclic.Orders.Joint.Arity.simultaneous_small	proofs/cyclic-orders/OrdersArityWitness.lean	46	verification/checked-types.txt	14569
+§101, dyadic bound	Cyclic.Orders.dyadic_square	proofs/cyclic-orders/OrdersExactFour.lean	16	verification/checked-types.txt	60624
+§101, fourth-order normalized square	Cyclic.Orders.normalized_square_paper	proofs/cyclic-orders/OrdersExactFour.lean	33	verification/checked-types.txt	60673
+§101, fourth-order optimality	Cyclic.Orders.minimum_normalized_exponent	proofs/cyclic-orders/OrdersExactFour.lean	56	verification/checked-types.txt	60757
+Intervals, normalized	Cyclic.Orders.normalized_interval	proofs/cyclic-orders/OrdersIntervals.lean	13	verification/checked-types.txt	60789
+Intervals, sharp dimension	Cyclic.Orders.optimal_interval	proofs/cyclic-orders/OrdersIntervals.lean	47	verification/checked-types.txt	60828
+Intervals, equivalence with segments	Cyclic.Orders.Goal.interval_iff_curve	proofs/cyclic-orders/OrdersIntervals.lean	225	verification/checked-types.txt	60920
+Intervals, least exponent	Cyclic.Orders.minimum_interval_exponent	proofs/cyclic-orders/OrdersIntervals.lean	261	verification/checked-types.txt	60926
+Intervals, normalized square	Cyclic.Orders.normalized_square_interval	proofs/cyclic-orders/OrdersExactFour.lean	44	verification/checked-types.txt	60715
+§13, large primes	Cyclic.Orders.Agreement.sparse_real	proofs/cyclic-orders/OrdersAll.lean	27	verification/checked-types.txt	62644
+§13, all cyclic powers	Cyclic.Orders.NearFour.sparse_moduli	proofs/cyclic-orders/OrdersNearFourModuli.lean	13	verification/checked-types.txt	61446
+Theorem 25.1	Cyclic.Orders.Return.sparse_rank	proofs/cyclic-orders/OrdersReturn.lean	59	verification/checked-types.txt	63360
+Dyadic simultaneous rank	Cyclic.Orders.Return.simultaneous	proofs/cyclic-orders/OrdersReturn.lean	34	verification/checked-types.txt	63393
+Theorem 25.2	Cyclic.Orders.Companion.height_on	proofs/cyclic-orders/OrdersCoefficientsCompanionOn.lean	12	verification/checked-types.txt	62120
+Theorem 25.3	Cyclic.Orders.Companion.metric_on	proofs/cyclic-orders/OrdersDenomCompanion.lean	34	verification/checked-types.txt	62193
+Integer-indexed cost balls	Cyclic.Orders.Coefficients.metric_height	proofs/cyclic-orders/OrdersCoefficients.lean	44	verification/checked-types.txt	62962
+Theorem 25.4	Cyclic.Orders.Companion.sharpness_on	proofs/cyclic-orders/OrdersLowerCompanionPaper.lean	10	verification/checked-types.txt	62286
+Haar projection, ordered models	Cyclic.Orders.sharp_projection	proofs/cyclic-orders/OrdersProjection.lean	12	verification/checked-types.txt	63488
+Haar estimate	Cyclic.Orders.haar_sharp	proofs/cyclic-orders/OrdersSharp.lean	21	verification/checked-types.txt	63571
+Theorem 40.1	Cyclic.U3.theorem_1_1	proofs/cyclic-u3/U3Theorem11.lean	31	verification/cyclic-u3.txt	1
+§46, direct third-order interval	Cyclic.U3.interval	proofs/cyclic-u3/U3Theorem11.lean	48	verification/cyclic-u3.txt	34
+Theorem 48.1	Cyclic.theorem_1_1	proofs/cyclic-u4/Theorem11.lean	25	verification/cyclic-u4.txt	1
+Theorem 55.4, upper	Cyclic.theorem_8_4	proofs/cyclic-u4/Theorem84.lean	26	verification/cyclic-u4.txt	157
+Theorem 55.4, lower	Cyclic.theorem_8_4_sharp	proofs/cyclic-u4/Theorem84.lean	41	verification/cyclic-u4.txt	202
+Corollary 55.6	Cyclic.corollary_universal	proofs/cyclic-u4/UniversalCubes.lean	41	verification/cyclic-u4.txt	268
+Fourth-order sharp dimension	Cyclic.Sharp.cyclic_four	proofs/cyclic-sharp/SharpDirect.lean	20	verification/cyclic-sharp.txt	1
+Fourth-order obstruction on large primes	Cyclic.Sharp.segment_lower	proofs/cyclic-sharp/SharpLower.lean	13	verification/cyclic-sharp.txt	41
+Conditional order five, assumes TripleTest	Cyclic.Orders.Joint.combined_five_of_test	proofs/cyclic-orders/OrdersJointFive.lean	97	verification/checked-types.txt	59888

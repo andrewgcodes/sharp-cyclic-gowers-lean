@@ -1,0 +1,33 @@
+{
+  "export_file_path": "check.ndjson",
+  "use_stdin": false,
+  "num_threads": 5,
+  "stack_size_bytes": 536870912,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Cyclic.U3.theorem_1_1",
+    "Cyclic.U3.interval",
+    "Cyclic.U3.eighth_power",
+    "Cyclic.U3.H.chain_formula",
+    "Cyclic.U3.H.project_eq",
+    "Cyclic.U3.H.dist_project",
+    "Cyclic.U3.H.charge_nonneg",
+    "Cyclic.U3.prime_case",
+    "Cyclic.U3.Lifts.graph_stage",
+    "Cyclic.U3.Lifts.frequency_stage",
+    "Cyclic.U3.Short.widths",
+    "Cyclic.U3Network.omega",
+    "Cyclic.U3.Guess.statement",
+    "Cyclic.U3.Predict.of_stage"
+  ],
+  "pp_output_path": "checked-types.txt",
+  "pp_to_stdout": false,
+  "print_success_message": true
+}

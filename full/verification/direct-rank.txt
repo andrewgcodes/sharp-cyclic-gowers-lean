@@ -1,0 +1,31 @@
+theorem Cyclic.Orders.Return.rank_of_spectral_lines (J : Nat) :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall {H V : Type 0} [inst._@.DirectRank.3116004545._hygCtx._hyg.27 : AddCommGroup H]
+        [inst._@.DirectRank.3116004545._hygCtx._hyg.30 : Fintype H]
+        [inst._@.DirectRank.3116004545._hygCtx._hyg.33 : AddCommGroup V]
+        [inst._@.DirectRank.3116004545._hygCtx._hyg.36 : Module Rat V] (η : Real),
+      LT.lt (OfNat.ofNat 0) η → LE.le η (OfNat.ofNat 1) → (forall (D : Cyclic.Orders.Return.Steps J H → Prop)
+        (f : Cyclic.Orders.Return.Steps J H → V),
+      LE.le (HDiv.hDiv η (OfNat.ofNat 4)) (Cyclic.Cube.pr D) → (forall (i : Fin J)
+          (e : H → Cyclic.Orders.Return.Steps J H),
+        Cyclic.Orders.Return.Axis e i → (forall (S : H → Prop),
+        (forall (t : H), S t → D (e t)) → LE.le
+          (HPow.hPow (HMul.hMul (Cyclic.Cube.pr S) (HDiv.hDiv η (OfNat.ofNat 2))) (OfNat.ofNat 4))
+          (Cyclic.Cube.pr (Cyclic.Orders.Return.Quad S (Function.comp f e))))) →
+      Exists
+        (fun (W : Submodule Rat V) =>
+        And (Module.Finite Rat (Subtype (fun (x : V) => Membership.mem W x)))
+          (And
+            (LE.le (Nat.cast (Module.finrank Rat (Subtype (fun (x : V) => Membership.mem W x))))
+              (HMul.hMul (Nat.cast C) (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) η)) J)))
+            (LE.le (HPow.hPow (HDiv.hDiv η (OfNat.ofNat 2)) C)
+              (Cyclic.Cube.pr (fun (x : Cyclic.Orders.Return.Steps J H) => And (D x) (Membership.mem W (f x)))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

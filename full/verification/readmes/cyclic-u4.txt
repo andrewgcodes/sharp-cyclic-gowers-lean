@@ -1,0 +1,83 @@
+# Lean proofs for the cyclic U⁴ manuscript
+
+[Manuscript](../../papers/cyclic-u4/cyclic-u4.pdf) · [Manuscript source](../../papers/cyclic-u4/cyclic-u4.tex) · [Module order](modules.txt)
+
+## Main results
+
+[Theorem 1.1](Theorem11.lean) is `Cyclic.theorem_1_1`. One positive integer C works for every positive cyclic order N, every real δ in (0, 1] and every complex function bounded by one with U⁴ norm at least δ. The correlation is at least $(\delta/2)^C$, and the dimension is at most $C(\log_2(2/\delta))^C$. The same function on the compact Lie quotient has supremum bound A and Lipschitz bound L with A + L ≤ 1 for both metrics.
+
+[`Cyclic.fourth_power`](Theorem11.lean) expands the sixteenth power of the norm into the derivative recursion. [`Cyclic.inverse`](CyclicInverse.lean) gives the ordered coordinates. [`Model.Realized`](CoordRealize.lean) records the Lie group, proper filtration, lattice, compactness, adapted basis and both height bounds of two. The orbit is linear with its Nth power in the lattice. [The chain metric](CoordChain.lean) uses left displacements in either orientation. [The word metric](CoordRealize.lean) takes the infimum of the costs of generator words.
+
+[Theorem 8.4](Theorem84.lean) is `Cyclic.theorem_8_4`. The output rank is at most $d+C(\log_2(2K))^2$. The side bound depends on the alphabet size, the initial box and K. The retained fraction is at least $K^{-C}$. The lower bound `Cyclic.theorem_8_4_sharp` gives prime cyclic examples with integer labels for arbitrarily large K, for every fixed agreement and side exponent. It uses the integer base-two logarithm and two blocks of digits.
+
+The functions on partial domains are extended to the whole group and paired with a predicate for the original domain. Cardinalities in `Counting.size`, `Counting.num` and `Cube.len` are real numbers. Entropy calculations use natural logarithms. The final statements use base two.
+
+## Further consequences
+
+[The side-length obstruction](DescentSide.lean) is `Cyclic.DescentSide.sharp_log`. The same integer labels on prime cyclic groups force both the rank obstruction and a lower bound on rank times logarithmic side. The proof counts sums of products of two blocks of digits by fixing linearly independent left inputs and varying the right inputs. The bound uses the actual number of distinct labels.
+
+[The normalized interval corollary](IntervalU4.lean) is `Cyclic.interval_U4`. The function on [0,N) is extended by zero to the cyclic group of order 8N. Division by the norm of the interval indicator gives the normalized norm. The test on the interval retains the ambient period 8N.
+
+[Corollary 8.6](UniversalCubes.lean) is `Cyclic.corollary_universal`. A single list of integer-valued coordinates on a single retained set works for all rational readouts respecting the colours and cube identities. The proof applies Theorem 8.4 to the vector of simultaneous evaluations.
+
+## Proof map
+
+| Manuscript | Lean entry points |
+|---|---|
+| §§2–6 | [Coordinates](Coord.lean), [lifts](CoordLift.lean), [intersection and compression](CubicTools.lean), [cube hierarchy](CubeHierarchy.lean) |
+| §§7–8 | [Individual coordinates](ShortIndividual.lean), [common inputs](NetworkCommon.lean), [common rows](Partners.lean), [common denominators](Denom.lean), [finite cubes](FiniteCubes.lean) |
+| §8.4 | [Mixed rank reduction](LinkRankMixed.lean), [radial position](ControlRadial.lean), [direct sums](GowersRank.lean), [sharp rows](PartnersRank.lean), [upper bound](DenomRankLog.lean), [sharpness](DescentSharp.lean) |
+| §§9–12 | [Character lifts](ShortLift.lean), [dilation](NetworkDilation.lean), [strip](PartnersStripBounds.lean), [return](DenomReturn.lean), [descent](Descent.lean), [quadratic agreement](LinkQuadratic.lean) |
+| §§13–15 | [Frequency extraction](GowersExtraction.lean), [fibres](CoordFibre.lean), [sampling](Sampling.lean), [gluing](GowersGlue.lean), [array realization](ShortSample.lean), [diagonal products](LinkDiagonal.lean), [prime theorem](GowersPrime.lean) |
+| §§16–18 | [Coordinate bounds](Control.lean), [suspension](ControlPeriod.lean), [dyadic resolution](CoordResolutionCor.lean), [finite transfer](GowersTransfer.lean), [cyclic conclusion](ControlPeriodTransfer.lean) |
+
+The unconditional finite-group results `Cyclic.integral_cubes` and `Cyclic.cubes_with_box_error` use [`Partners.rows`](Partners.lean). The formal proof uses rational propagation where the paper proves a stronger integral statement, a finite padding argument for transfer and a compactness argument with linear maps for radial position. The formalization covers the statements above.
+
+## Reproduction
+
+Use Linux, Python 3.10 or later, Lean 4.33.1 and a built Mathlib checkout at `0df444a360eaa60ab8c11dca51a86af692955474`. Mathlib and the packages under its `.lake/packages` directory must have compiled Lake artifacts. Run these commands from this directory, with `MATHLIB` set to the Mathlib checkout. Choose a new output directory for each invocation.
+
+Theorem 1.1 needs only Lean and Mathlib with its normal dependencies.
+
+```bash
+python3 replay.py "$MATHLIB" build-inverse
+```
+
+For all modules including Theorem 8.4, fetch the source of [the weak PFR theorem](https://github.com/teorth/pfr/blob/7d6404b79b11b1a89dd1b6f997a10b14c208c4ed/PFR/WeakPFR.lean). The replay script checks each source against [the manifest](weak-pfr.txt). It removes the four optional `volume_tac` defaults in that file, making the measure arguments explicit as in later upstream revisions. The defaults cause Lean 4.33.1 to report incomplete declarations. The proof terms at the call sites already supply these measures.
+
+```bash
+curl -fLsS https://codeload.github.com/teorth/pfr/tar.gz/7d6404b79b11b1a89dd1b6f997a10b14c208c4ed -o pfr.tar.gz
+python3 replay.py "$MATHLIB" build-all --pfr pfr.tar.gz
+```
+
+The script compiles from source with warnings treated as errors. It runs Lean's kernel replay on each module and replays each endpoint with `leanchecker --fresh`. Use `--jobs` to set the number of modules built concurrently. All printed axiom reports must use only `propext`, `Classical.choice` and `Quot.sound`. This supplement is separate from the parent inventory.
+
+## Independent verification
+
+The external check exports the proof bodies of the declarations in [nanoda.json](nanoda.json), together with their dependencies. It checks the export in Nanoda, which has its own type checker. Only propositional extensionality, classical choice and quotient soundness are permitted. The printed declarations omit proof bodies for readability.
+
+Use [lean4export at 15f6055](https://github.com/leanprover/lean4export/tree/15f6055e299ad5b89345e533cc2192f4cc00f659) built with Lean 4.33.1 and [Nanoda at 7aa17cf](https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25). Set `EXPORTER` and `NANODA` to the absolute paths of the two binaries. With the full build from the preceding section, run in Bash.
+
+```bash
+set -euo pipefail
+export LEAN_SYSROOT="$(lean --print-prefix)"
+export LEAN_PATH="$PWD/build-all:$MATHLIB/.lake/build/lib/lean"
+for p in batteries Qq aesop proofwidgets importGraph LeanSearchClient plausible; do
+  export LEAN_PATH="$LEAN_PATH:$MATHLIB/.lake/packages/$p/.lake/build/lib/lean"
+done
+cp nanoda.json build-all/
+cd build-all
+roots=$(python3 -c 'import json; print(*json.load(open("nanoda.json"))["pp_declars"])')
+"$EXPORTER" Theorem11 Theorem84 FiniteCubes IntervalU4 UniversalCubes DescentSide -- $roots > check.ndjson
+sha256sum check.ndjson
+: > checked-types.txt
+"$NANODA" nanoda.json
+cat checked-types.txt
+```
+
+On Linux with the pinned versions, Nanoda checked 66,676 declarations with no errors. The export includes the proof bodies of all fourteen selected theorems, with only `propext`, `Classical.choice` and `Quot.sound` as axioms.
+
+| File | SHA-256 |
+|---|---|
+| Proof export `check.ndjson` | `156e4785d81e98aa8a8dff385c70be017da3b5b143c9042406a4e45d251044b3` |
+| Printed declarations `checked-types.txt` | `375e2ac825de744e118c122478e26705e5ed6e488386b087233df2ed7c8365cf` |

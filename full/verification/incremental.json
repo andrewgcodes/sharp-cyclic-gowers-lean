@@ -1,0 +1,16 @@
+{
+  "repository": "andrewgcodes/cyclic-gowers",
+  "commit": "f11ab4f44c087c0d07c4880b345fedc7a1ec921b",
+  "parent": "c1de19a6a982c65265dad3e52747d3aeaa8c0f1a",
+  "command": "58aa353e-cf67-4a19-b42f-30f543b0fc6f",
+  "orders_tree": "8329aba39a94a30d655d0f277f02dd9b72e6dee0",
+  "module_count": 3973,
+  "replayed_delta": 2,
+  "axiom_reports": 3,
+  "lean": "4.33.1",
+  "kernel": "leanchecker -v",
+  "warnings_fatal": true,
+  "source_hashes_verified": true,
+  "manifest_sha256": "fec185c70d50253292fda30820c43cb8d0ea655c1194bd8a565d3c63c2f323cb",
+  "archive_binding_sha256": "d6c63d9ae03aa6bd35f53e33236d865d0eee3963b7f83618d24d2f50207bff8b"
+}

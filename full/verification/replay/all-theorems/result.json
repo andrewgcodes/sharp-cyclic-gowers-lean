@@ -1,0 +1,37 @@
+{
+  "project": "all-theorems",
+  "selected": 45353,
+  "declarations": 144824,
+  "exporter_sha256": "a75a1d61e210520db3959c057530f291d90c997e466b78666af01866a4f147a9",
+  "replayed_manifest_sha256": "6885d869069af6607cbafdf0b84829d5ae7ea23a89db3193a1603e065a103cc0",
+  "nanoda_sha256": "3de0f095172b0018445862e4c9d415038dd8d58c05fc31a0eb4c6b90724fb2e9",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "export_exit": 0,
+  "nanoda_exit": 0,
+  "nanoda_stdout": "Checked 144824 declarations with no errors",
+  "sha256": {
+    "nanoda.json": "220200f38bc5df91d7464c618a190fcf16b49d8768547ec1cf9540f282e44255",
+    "check.ndjson": "0b562ea3b18b07bc67cb256716e55b1d0ef8461ae874181b3d56d8c57d59b41d",
+    "checked-types.txt": "c4237cc296a9592c4a5fbf425bd8328468fb786b18ed81345298778b6f3843d9",
+    "modules.txt": "abd666def4f5d063d26cfda0e5f2475474c8f0350758764fdf4d7b40b1201236",
+    "theorems.txt": "4b81e656987c5f0f6ae645d011f0a67f858aefc62e5934c48919429456c9ae11",
+    "ExportTheorems.lean": "9dc0ede668da091c8a5f8f1483d25614e7a2694935c2a64b554a3a7384ae29d4"
+  },
+  "export_inventory": {
+    "meta": 1,
+    "inductive": 2002,
+    "inductive members": 6496,
+    "def": 27623,
+    "thm": 110624,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 74,
+    "declarations": 144824
+  },
+  "axiom_names_in_export": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "export_file_path": "check.ndjson",
+  "use_stdin": false,
+  "num_threads": 5,
+  "stack_size_bytes": 536870912,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Cyclic.theorem_1_1",
+    "Cyclic.fourth_power",
+    "Cyclic.Coord.Model.qword_formula",
+    "Cyclic.Coord.Model.adapted_bracket",
+    "Cyclic.Coord.Model.dist_quotient",
+    "Cyclic.Coord.Model.groupDist_right",
+    "Cyclic.integral_cubes",
+    "Cyclic.cubes_with_box_error",
+    "Cyclic.theorem_8_4",
+    "Cyclic.theorem_8_4_sharp",
+    "Cyclic.interval_U4",
+    "Cyclic.corollary_universal",
+    "Cyclic.DescentSide.sharp",
+    "Cyclic.DescentSide.sharp_log"
+  ],
+  "pp_output_path": "checked-types.txt",
+  "pp_to_stdout": false,
+  "print_success_message": true
+}

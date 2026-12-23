@@ -1,0 +1,34 @@
+{
+  "project": "cyclic-u4",
+  "selected": 14,
+  "declarations": 66676,
+  "exporter_sha256": "e775ccfbe86c08fa9fea1ec1fe45c46ed168cf48236ff8ba429aa28b05c0623e",
+  "replayed_manifest_sha256": "6885d869069af6607cbafdf0b84829d5ae7ea23a89db3193a1603e065a103cc0",
+  "nanoda_sha256": "3de0f095172b0018445862e4c9d415038dd8d58c05fc31a0eb4c6b90724fb2e9",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "export_exit": 0,
+  "nanoda_exit": 0,
+  "nanoda_stdout": "Checked 66676 declarations with no errors",
+  "sha256": {
+    "nanoda.json": "4bda65ac52519a9878376ee3b032ebe4af2264cf89638668e79af307068fa057",
+    "check.ndjson": "156e4785d81e98aa8a8dff385c70be017da3b5b143c9042406a4e45d251044b3",
+    "checked-types.txt": "375e2ac825de744e118c122478e26705e5ed6e488386b087233df2ed7c8365cf"
+  },
+  "export_inventory": {
+    "meta": 1,
+    "inductive": 1066,
+    "inductive members": 3314,
+    "def": 12645,
+    "thm": 50660,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 50,
+    "declarations": 66676
+  },
+  "axiom_names_in_export": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

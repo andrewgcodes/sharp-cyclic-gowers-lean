@@ -1,0 +1,118 @@
+theorem Cyclic.U3.theorem_1_1 :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall (N : Nat) [inst._@.U3Theorem11.2659947948._hygCtx._hyg.25 : NeZero N] (δ : Real),
+      LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfNat.ofNat 1) → (forall (f : ZMod N → Complex),
+      (forall (x : ZMod N), LE.le (Norm.norm (f x)) (OfNat.ofNat 1)) → LE.le δ
+          (Cyclic.Gowers.U (OfNat.ofNat 3) f) →
+      Exists
+        (fun (d : Nat) =>
+        And (LE.le (Nat.cast d) (HMul.hMul (Nat.cast C) (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ))))
+          (Exists
+            (fun (g : Fin d → Cyclic.U3.H (OfNat.ofNat 1)) =>
+            And (forall (i : Fin d), Membership.mem (Cyclic.U3.H.lattice (OfNat.ofNat 1)) (HPow.hPow (g i) N))
+              (Exists
+                (fun (F : (Fin d → Cyclic.U3.H.X₁) → Complex) =>
+                Exists
+                  (fun (A : NNReal) =>
+                  Exists
+                    (fun (L : NNReal) =>
+                    And (LE.le (HAdd.hAdd A L) (OfNat.ofNat 1))
+                      (And (forall (x : Fin d → Cyclic.U3.H.X₁), LE.le (Norm.norm (F x)) (NNReal.toReal A))
+                        (And (LipschitzWith L F)
+                          (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+                            (Norm.norm
+                              (Finset.expect Finset.univ
+                                (fun (n : ZMod N) =>
+                                HMul.hMul (f n)
+                                  (F
+                                    (fun (i : Fin d) =>
+                                    QuotientGroup.mk (HPow.hPow (g i) (ZMod.val n)))))))))))))))))))) :=
+  _
+
+theorem Cyclic.U3.interval :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall (N : Nat) [inst._@.U3Theorem11.2809960036._hygCtx._hyg.25 : NeZero N] (δ : Real),
+      LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfNat.ofNat 1) → (forall (f : ZMod N → Complex),
+      (forall (x : ZMod N), LE.le (Norm.norm (f x)) (OfNat.ofNat 1)) → LE.le δ
+          (Cyclic.Interval.U (OfNat.ofNat 3) f) →
+      Exists
+        (fun (d : Nat) =>
+        And (LE.le (Nat.cast d) (HMul.hMul (Nat.cast C) (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ))))
+          (Exists
+            (fun (g : Fin d → Cyclic.U3.H (OfNat.ofNat 1)) =>
+            And (forall (i : Fin d), Membership.mem (Cyclic.U3.H.lattice (OfNat.ofNat 1)) (HPow.hPow (g i) N))
+              (Exists
+                (fun (F : (Fin d → Cyclic.U3.H.X₁) → Complex) =>
+                Exists
+                  (fun (A : NNReal) =>
+                  Exists
+                    (fun (L : NNReal) =>
+                    And (LE.le (HAdd.hAdd A L) (OfNat.ofNat 1))
+                      (And (forall (x : Fin d → Cyclic.U3.H.X₁), LE.le (Norm.norm (F x)) (NNReal.toReal A))
+                        (And (LipschitzWith L F)
+                          (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+                            (Norm.norm
+                              (Finset.expect Finset.univ
+                                (fun (n : ZMod N) =>
+                                HMul.hMul (f n)
+                                  (F
+                                    (fun (i : Fin d) =>
+                                    QuotientGroup.mk (HPow.hPow (g i) (ZMod.val n)))))))))))))))))))) :=
+  _
+
+theorem Cyclic.U3.eighth_power :
+  forall {N : Nat} [inst._@.U3Theorem11.6829211._hygCtx._hyg.5 : NeZero N] (f : ZMod N → Complex),
+  Eq (HPow.hPow (Cyclic.Gowers.U (OfNat.ofNat 3) f) (OfNat.ofNat 8))
+    (Finset.expect Finset.univ
+      (fun (a : ZMod N) =>
+      Finset.expect Finset.univ
+        (fun (b : ZMod N) =>
+        HPow.hPow
+          (Norm.norm
+            (Finset.expect Finset.univ (fun (x : ZMod N) => Cyclic.Gowers.delta b (Cyclic.Gowers.delta a f) x)))
+          (OfNat.ofNat 2)))) :=
+  _
+
+theorem Cyclic.U3.H.chain_formula :
+  forall {d : Nat} (x y : Cyclic.U3.H d),
+  Eq (Dist.dist (Cyclic.U3.H.project x) (Cyclic.U3.H.project y)) (InfSet.sInf (Cyclic.U3.H.costs x y)) :=
+  _
+
+theorem Cyclic.U3.H.project_eq :
+  forall {d : Nat} {x y : Cyclic.U3.H d},
+  Iff (Eq (Cyclic.U3.H.project x) (Cyclic.U3.H.project y)) (Cyclic.U3.H.EquivMod x y) :=
+  _
+
+theorem Cyclic.U3.H.dist_project :
+  forall {d : Nat} (x y : Cyclic.U3.H d),
+  Eq (Dist.dist (Cyclic.U3.H.project x) (Cyclic.U3.H.project y)) (Cyclic.U3.H.dist x y) :=
+  _
+
+theorem Cyclic.U3.H.charge_nonneg :
+  forall {d : Nat} (b : Cyclic.U3.H d), LE.le (OfNat.ofNat 0) (Cyclic.U3.H.charge b) :=
+  _
+
+theorem Cyclic.U3.prime_case : Cyclic.U3.Analytic.Prime := _
+
+theorem Cyclic.U3.Lifts.graph_stage : Cyclic.U3.Denom.GraphStage := _
+
+theorem Cyclic.U3.Lifts.frequency_stage : Cyclic.U3.Denom.FrequencyStage := _
+
+theorem Cyclic.U3.Short.widths : Cyclic.U3.Short.Widths := _
+
+theorem Cyclic.U3Network.omega : Cyclic.U3Network.Omega := _
+
+theorem Cyclic.U3.Guess.statement : Cyclic.U3.Guess.Statement := _
+
+theorem Cyclic.U3.Predict.of_stage (h : Cyclic.U3.Denom.FrequencyStage) : Cyclic.U3.Predict.Statement := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

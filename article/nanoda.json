@@ -1,0 +1,42 @@
+{
+  "export_file_path": "check.ndjson",
+  "use_stdin": false,
+  "num_threads": 5,
+  "stack_size_bytes": 536870912,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Cyclic.Orders.optimal",
+    "Cyclic.Orders.Nil.Malcev.minimum",
+    "Cyclic.Orders.Nil.Malcev.traditional_lower",
+    "Cyclic.Orders.sharp_projection",
+    "Cyclic.Orders.torus_product_sharp",
+    "Cyclic.Orders.Return.table_rank",
+    "Cyclic.Orders.Return.rank_of_spectral_lines",
+    "Cyclic.Orders.Review.moment",
+    "Cyclic.Orders.Review.moment_eq",
+    "Cyclic.Orders.Review.threshold_iff",
+    "Cyclic.Orders.Review.constant_one",
+    "Cyclic.Orders.Review.box_in_layer",
+    "Cyclic.Orders.Review.layer_compact",
+    "Cyclic.Orders.Review.distinct_cosets",
+    "Cyclic.Orders.Review.sharp_dimension",
+    "Cyclic.Orders.Review.sharp_exponent",
+    "Cyclic.Gowers.cubicConvolution",
+    "Cyclic.Gowers.CubeBall",
+    "Cyclic.Gowers.convolution_bound",
+    "Cyclic.Gowers.convolution_affine",
+    "Cyclic.Gowers.CubeBall.affine",
+    "Cyclic.Gowers.CubeBall.bound",
+    "Cyclic.Gowers.CubeBall.affine_bound"
+  ],
+  "pp_output_path": "checked-types.txt",
+  "pp_to_stdout": false,
+  "print_success_message": true
+}

@@ -1,0 +1,11 @@
+{
+  "commit": "f11ab4f44c087c0d07c4880b345fedc7a1ec921b",
+  "tree": "8329aba39a94a30d655d0f277f02dd9b72e6dee0",
+  "command": "792ffee6-86fd-473c-b50f-203f932e0157",
+  "checkpoint": 503,
+  "checked_config_sha256": "6e867955365dcad79a41f0058a51ae02c0d603cd5a667d255f5eca7ecce547ee",
+  "export_module_list_sha256": "de5386df8be6218aba1995ea0e274bb5c14387035137b61b182f40d750c7ab9a",
+  "nanoda_receipt_sha256": "93388dfd63ede293d7bcde8738bbcb821a0a978e335db19c34b808878c3c85de",
+  "incremental_receipt_sha256": "6e1a0e1b3dce3aa45c0a53db586e8b090648df9fe7f374eb7150271d6884dad6",
+  "all_named_types_present": true
+}

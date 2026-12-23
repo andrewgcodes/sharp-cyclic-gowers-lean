@@ -1,0 +1,145 @@
+Cyclic.Orders.optimal (s : ℕ) (hs : 2 ≤ s) :
+  ∃ C B,
+    1 ≤ C ∧
+      (∀ (δ : ℝ), 1 ≤ B δ) ∧
+        ∀ (N : ℕ) [inst : NeZero N] (δ : ℝ),
+          0 < δ →
+            ∀ (f : ZMod N → ℂ),
+              (∀ (x : ZMod N), ‖f x‖ ≤ 1) →
+                δ ≤ Cyclic.Gowers.U s f →
+                  ∃ d,
+                    ↑d ≤ ↑C * Real.logb 2 (2 / δ) ^ (s - 2) ∧
+                      ∃ G,
+                        G.step = s - 1 ∧
+                          G.Realized ∧
+                            G.Rationality 1 ∧
+                              G.PresentationHeight 1 ∧
+                                ∃ a,
+                                  a ^ N ∈ G.lattice ∧
+                                    (∀ (i : ℕ), 0 < i → i < N → a ^ i ∉ G.lattice) ∧
+                                      ∃ F L,
+                                        ↑L ≤ B δ ∧
+                                          (∀ (x : G.Space), ‖F x‖ ≤ 1) ∧
+                                            LipschitzWith L F ∧
+                                              G.WordLipschitz L F ∧
+                                                (δ / 2) ^ C ≤
+                                                  ‖Finset.univ.expect fun x => f x * (starRingEnd ℂ) (F ↑(a ^ x.val))‖
+'Cyclic.Orders.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cyclic.Orders.Nil.Malcev.Attainable : ℕ → ℝ → Prop :=
+fun s e =>
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            ∃ k M L η,
+              0 < η ∧
+                ∀ (N : ℕ) [inst : NeZero N] (f : ZMod N → ℂ),
+                  (∀ (x : ZMod N), ‖f x‖ ≤ 1) →
+                    δ ≤ Cyclic.Gowers.U s f →
+                      ∃ d,
+                        ↑d ≤ C * Real.logb 2 (2 / δ) ^ e ∧
+                          ∃ v,
+                            Cyclic.Orders.Nil.Malcev.External d k M L v ∧
+                              η ≤ ‖Finset.univ.expect fun x => f x * (starRingEnd ℂ) (v x)‖
+def Cyclic.Orders.Nil.Malcev.External : {N : ℕ} → ℕ → ℕ → ℕ → NNReal → (ZMod N → ℂ) → Prop :=
+fun {N} d k M L v =>
+  ∃ H x P,
+    P.step ≤ k ∧
+      P.Height M ∧
+        ∃ F,
+          (∀ (x : H ⧸ P.lattice), ‖F x‖ ≤ 1) ∧
+            P.PullLip L F ∧
+              ((∃ g, P.Segment g ∧ ∀ (x_1 : ZMod N), F ↑(g ↑x_1.val) = v x_1) ∨
+                ∃ g, Cyclic.Orders.Nil.Malcev.Morphism P.layer P.lattice g ∧ ∀ (x : ZMod N), F (g x) = v x)
+Cyclic.Orders.Nil.Malcev.minimum (s : ℕ) (hs : 2 ≤ s) : IsLeast {e | Cyclic.Orders.Nil.Malcev.Attainable s e} ↑(s - 2)
+'Cyclic.Orders.Nil.Malcev.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Orders.Nil.Malcev.traditional_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Orders.sharp_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Orders.torus_product_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Orders.Return.table_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic.Orders.Return.rank_of_spectral_lines (J : ℕ) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ {H V : Type} [inst : AddCommGroup H] [inst_1 : Fintype H] [inst_2 : AddCommGroup V] [inst_3 : Module ℚ V]
+        (η : ℝ),
+        0 < η →
+          η ≤ 1 →
+            ∀ (D : Cyclic.Orders.Return.Steps J H → Prop) (f : Cyclic.Orders.Return.Steps J H → V),
+              η / 4 ≤ Cyclic.Cube.pr D →
+                (∀ (i : Fin J) (e : H → Cyclic.Orders.Return.Steps J H),
+                    Cyclic.Orders.Return.Axis e i →
+                      ∀ (S : H → Prop),
+                        (∀ (t : H), S t → D (e t)) →
+                          (Cyclic.Cube.pr S * (η / 2)) ^ 4 ≤ Cyclic.Cube.pr (Cyclic.Orders.Return.Quad S (f ∘ e))) →
+                  ∃ W,
+                    Module.Finite ℚ ↥W ∧
+                      ↑(Module.finrank ℚ ↥W) ≤ ↑C * Real.logb 2 (2 / η) ^ J ∧
+                        (η / 2) ^ C ≤ Cyclic.Cube.pr fun x => D x ∧ f x ∈ W
+'Cyclic.Orders.Return.rank_of_spectral_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cyclic.Orders.Review.moment : {N : ℕ} → [NeZero N] → ℕ → (ZMod N → ℂ) → ℂ :=
+fun {N} [NeZero N] s f =>
+  Finset.univ.expect fun h =>
+    Finset.univ.expect fun x =>
+      ∏ w, if w.card % 2 = 0 then f (x + ∑ i ∈ w, h i) else (starRingEnd ℂ) (f (x + ∑ i ∈ w, h i))
+Cyclic.Orders.Review.sharp_dimension (s : ℕ) (hs : 2 ≤ s) :
+  ∃ C B,
+    1 ≤ C ∧
+      (∀ (δ : ℝ), 1 ≤ B δ) ∧
+        ∀ (N : ℕ) [inst : NeZero N] (δ : ℝ),
+          0 < δ →
+            ∀ (f : ZMod N → ℂ),
+              (∀ (x : ZMod N), ‖f x‖ ≤ 1) →
+                δ ^ 2 ^ s ≤ (Cyclic.Orders.Review.moment s f).re →
+                  ∃ d,
+                    ↑d ≤ ↑C * Real.logb 2 (2 / δ) ^ (s - 2) ∧
+                      ∃ G,
+                        G.step = s - 1 ∧
+                          G.Realized ∧
+                            (∀ (j : ℕ),
+                                CompactSpace (↥(G.filtration j) ⧸ Subgroup.comap (G.filtration j).subtype G.lattice)) ∧
+                              G.Rationality 1 ∧
+                                G.PresentationHeight 1 ∧
+                                  ∃ a,
+                                    a ^ N ∈ G.lattice ∧
+                                      (Function.Injective fun x => ↑(a ^ x.val)) ∧
+                                        ∃ F L,
+                                          ↑L ≤ B δ ∧
+                                            (∀ (x : G.Space), ‖F x‖ ≤ 1) ∧
+                                              LipschitzWith L F ∧
+                                                G.WordLipschitz L F ∧
+                                                  (δ / 2) ^ C ≤
+                                                    ‖Finset.univ.expect fun x => f x * (starRingEnd ℂ) (F ↑(a ^ x.val))‖
+Cyclic.Orders.Review.sharp_exponent (s : ℕ) (hs : 2 ≤ s) :
+  IsLeast
+    {e |
+      ∃ C,
+        1 ≤ C ∧
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ 1 →
+                ∃ k M L η,
+                  0 < η ∧
+                    ∀ (N : ℕ) [inst : NeZero N] (f : ZMod N → ℂ),
+                      (∀ (x : ZMod N), ‖f x‖ ≤ 1) →
+                        δ ^ 2 ^ s ≤ (Cyclic.Orders.Review.moment s f).re →
+                          ∃ d,
+                            ↑d ≤ C * Real.logb 2 (2 / δ) ^ e ∧
+                              ∃ v,
+                                Cyclic.Orders.Nil.Malcev.External d k M L v ∧
+                                  η ≤ ‖Finset.univ.expect fun x => f x * (starRingEnd ℂ) (v x)‖}
+    ↑(s - 2)
+'Cyclic.Orders.Review.sharp_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Orders.Review.sharp_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cyclic.Gowers.CubeBall : {B : Type} → [AddCommGroup B] → [Fintype B] → ℕ → (B → ℂ) → Prop :=
+fun {B} [AddCommGroup B] [Fintype B] s w =>
+  ∃ m c F,
+    ∑ i, ‖c i‖ ≤ 1 ∧
+      (∀ (i : Fin m) (v : Finset (Fin s)) (x : B), ‖F i v x‖ ≤ 1) ∧
+        ∀ (x : B), w x = ∑ i, c i * Cyclic.Gowers.cubicConvolution (F i) x
+Cyclic.Gowers.CubeBall.affine {s : ℕ} {A B : Type} [AddCommGroup A] [Fintype A] [AddCommGroup B] [Fintype B] {w : B → ℂ}
+  (hw : Cyclic.Gowers.CubeBall s w) (a : B) (φ : A →+ B) : Cyclic.Gowers.CubeBall s fun x => w (a + φ x)
+Cyclic.Gowers.CubeBall.affine_bound {s : ℕ} {A B : Type} [AddCommGroup A] [Fintype A] [AddCommGroup B] [Fintype B]
+  {w : B → ℂ} (hw : Cyclic.Gowers.CubeBall s w) (a : B) (φ : A →+ B) (u : A → ℂ) :
+  ‖Finset.univ.expect fun x => u x * (starRingEnd ℂ) (w (a + φ x))‖ ≤ Cyclic.Gowers.U s u
+'Cyclic.Gowers.CubeBall.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

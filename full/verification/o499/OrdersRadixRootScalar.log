@@ -1,0 +1,3 @@
+'Cyclic.Orders.Joint.Radix.root_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Orders.Joint.Radix.root_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OrdersRadixRootScalar

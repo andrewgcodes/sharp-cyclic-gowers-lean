@@ -1,0 +1,381 @@
+theorem Cyclic.theorem_1_1 :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall (N : Nat) [inst._@.Theorem11.2659947948._hygCtx._hyg.25 : NeZero N] (δ : Real),
+      LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfNat.ofNat 1) → (forall (f : ZMod N → Complex),
+      (forall (x : ZMod N), LE.le (Norm.norm (f x)) (OfNat.ofNat 1)) → LE.le δ
+          (Cyclic.Gowers.U (OfNat.ofNat 4) f) →
+      Exists
+        (fun (d : Nat) =>
+        And
+          (LE.le (Nat.cast d)
+            (HMul.hMul (Nat.cast C) (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) C)))
+          (Exists
+            (fun (G : Cyclic.Coord.Model d) =>
+            And (Cyclic.Coord.Model.Realized G)
+              (Exists
+                (fun (g : Cyclic.Coord.Model.Point G) =>
+                And (Membership.mem (Cyclic.Coord.Model.lattice G) (HPow.hPow g N))
+                  (Exists
+                    (fun (F : Cyclic.Coord.Model.Space G → Complex) =>
+                    Exists
+                      (fun (A : NNReal) =>
+                      Exists
+                        (fun (L : NNReal) =>
+                        And (LE.le (HAdd.hAdd A L) (OfNat.ofNat 1))
+                          (And (forall (x : Cyclic.Coord.Model.Space G), LE.le (Norm.norm (F x)) (NNReal.toReal A))
+                            (And (LipschitzWith L F)
+                              (And (Cyclic.Coord.Model.WordLipschitz G L F)
+                                (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+                                  (Norm.norm
+                                    (Finset.expect Finset.univ
+                                      (fun (n : ZMod N) =>
+                                      HMul.hMul (f n)
+                                        (F (QuotientGroup.mk (HPow.hPow g (ZMod.val n))))))))))))))))))))))) :=
+  _
+
+theorem Cyclic.fourth_power :
+  forall {N : Nat} [inst._@.Theorem11.182043886._hygCtx._hyg.5 : NeZero N] (f : ZMod N → Complex),
+  Eq (HPow.hPow (Cyclic.Gowers.U (OfNat.ofNat 4) f) (OfNat.ofNat 16))
+    (Finset.expect Finset.univ
+      (fun (a : ZMod N) =>
+      Finset.expect Finset.univ
+        (fun (b : ZMod N) =>
+        Finset.expect Finset.univ
+          (fun (c : ZMod N) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.expect Finset.univ
+                (fun (x : ZMod N) => Cyclic.Gowers.delta c (Cyclic.Gowers.delta b (Cyclic.Gowers.delta a f)) x)))
+            (OfNat.ofNat 2))))) :=
+  _
+
+theorem Cyclic.Coord.Model.qword_formula :
+  forall {d : Nat} (G : Cyclic.Coord.Model d) (x y : Cyclic.Coord.Vec d),
+  Eq (Cyclic.Coord.Model.qword G (Cyclic.Coord.Model.project G x) (Cyclic.Coord.Model.project G y))
+    (InfSet.sInf
+      (Set.ofPred
+        (fun (r : Real) =>
+        Exists
+          (fun (l : List (Prod (Fin d) Real)) =>
+          And
+            (Eq
+              (QuotientGroup.mk
+                (HMul.hMul (List.prod (List.map (Cyclic.Coord.Model.letter G) l))
+                  (DFunLike.coe (Cyclic.Coord.Model.ofVec G) x))) (Cyclic.Coord.Model.project G y))
+            (Eq (List.sum (List.map Cyclic.Coord.Model.charge l)) r))))) :=
+  _
+
+theorem Cyclic.Coord.Model.adapted_bracket :
+  forall {d : Nat} (G : Cyclic.Coord.Model d) (i j k : Fin d),
+  Or (LE.le k i) (LE.le k j) → Eq
+    (DFunLike.coe
+      (DFunLike.coe (Module.Basis.repr (Cyclic.Coord.Model.basis G))
+        (Bracket.bracket (DFunLike.coe (Cyclic.Coord.Model.basis G) i) (DFunLike.coe (Cyclic.Coord.Model.basis G) j)))
+      k) (OfNat.ofNat 0) :=
+  _
+
+theorem Cyclic.Coord.Model.dist_quotient :
+  forall {d : Nat} (G : Cyclic.Coord.Model d) (x y : Cyclic.Coord.Vec d),
+  Eq (Cyclic.Coord.Model.dist G x y)
+    (InfSet.sInf
+      (Set.ofPred
+        (fun (r : Real) =>
+        Exists
+          (fun (z : Cyclic.Coord.Vec d) =>
+          And (Cyclic.Coord.Model.EquivMod G z y) (Eq (Cyclic.Coord.Model.groupDist G x z) r))))) :=
+  _
+
+theorem Cyclic.Coord.Model.groupDist_right :
+  forall {d : Nat} (G : Cyclic.Coord.Model d) (x y z : Cyclic.Coord.Vec d),
+  Eq (Cyclic.Coord.Model.groupDist G (Cyclic.Coord.Model.mul G x z) (Cyclic.Coord.Model.mul G y z))
+    (Cyclic.Coord.Model.groupDist G x y) :=
+  _
+
+theorem Cyclic.integral_cubes :
+  Exists
+    (fun (C : Nat) =>
+    forall (H V : Type 0) [inst._@.DenomExact.2303324981._hygCtx._hyg.49 : AddCommGroup H]
+      [inst._@.DenomExact.2303324981._hygCtx._hyg.52 : Fintype H]
+      [inst._@.DenomExact.2303324981._hygCtx._hyg.55 : AddCommGroup V]
+      [inst._@.DenomExact.2303324981._hygCtx._hyg.58 : Module Rat V] (A : H → Prop) (q : H → V) (n : Nat)
+      (K : Real),
+    LE.le (OfNat.ofNat 2) n → LE.le (OfNat.ofNat 2) K → LE.le K (HPow.hPow (OfNat.ofNat 2) n) → LE.le
+        (Cyclic.symbols A q) (HPow.hPow (OfNat.ofNat 2) n) →
+    LE.le (HDiv.hDiv (HPow.hPow (Cyclic.Counting.size H) (OfNat.ofNat 4)) K) (Cyclic.Cube.cubeCount A q) → Exists
+      (fun (d : Nat) =>
+      And (LE.le d (HPow.hPow n C))
+        (Exists
+          (fun (P : Fin d → V) =>
+          Exists
+            (fun (S : Finset H) =>
+            And (LE.le (HDiv.hDiv (Cyclic.Counting.size H) (HPow.hPow K C)) (Cyclic.Cube.len S))
+              (forall (x : H),
+              Membership.mem S x → And (A x)
+                (Exists
+                  (fun (z : Fin d → Int) =>
+                  And (forall (j : Fin d), LE.le (Int.natAbs (z j)) (HPow.hPow (OfNat.ofNat 2) (HPow.hPow n C)))
+                    (Eq (q x) (Finset.sum Finset.univ (fun (j : Fin d) => HSMul.hSMul (z j) (P j)))))))))))) :=
+  _
+
+theorem Cyclic.cubes_with_box_error :
+  Exists
+    (fun (C : Nat) =>
+    forall (H V : Type 0) [inst._@.FiniteCubes.2185116238._hygCtx._hyg.16 : AddCommGroup H]
+      [inst._@.FiniteCubes.2185116238._hygCtx._hyg.19 : Fintype H]
+      [inst._@.FiniteCubes.2185116238._hygCtx._hyg.22 : AddCommGroup V]
+      [inst._@.FiniteCubes.2185116238._hygCtx._hyg.25 : Module Rat V] (A : H → Prop) (q : H → V) (n d : Nat)
+      (K : Real) (P : Fin d → V),
+    LE.le (OfNat.ofNat 2) n → LE.le d n → LE.le (OfNat.ofNat 2) K → LE.le K (HPow.hPow (OfNat.ofNat 2) n) →
+    LE.le (Cyclic.symbols A q) (HPow.hPow (OfNat.ofNat 2) n) → LE.le
+        (HDiv.hDiv (HPow.hPow (Cyclic.Counting.size H) (OfNat.ofNat 4)) K)
+        (Cyclic.Counting.num
+          (fun (u : Cyclic.Cube.Box H) =>
+          And (Cyclic.Cube.internal A u)
+            (Exists
+              (fun (z : Fin d → Int) =>
+              And (forall (j : Fin d), LE.le (Int.natAbs (z j)) (HPow.hPow (OfNat.ofNat 2) n))
+                (Eq (Cyclic.Cube.delta q u)
+                  (Finset.sum Finset.univ (fun (j : Fin d) => HSMul.hSMul (z j) (P j)))))))) →
+    Exists
+      (fun (r : Nat) =>
+      And (LE.le r (HPow.hPow n C))
+        (Exists
+          (fun (W : Fin r → V) =>
+          Exists
+            (fun (S : Finset H) =>
+            And (LE.le (HDiv.hDiv (Cyclic.Counting.size H) (HPow.hPow K C)) (Cyclic.Cube.len S))
+              (forall (x : H),
+              Membership.mem S x → And (A x)
+                (Exists
+                  (fun (z : Fin r → Int) =>
+                  And (forall (j : Fin r), LE.le (Int.natAbs (z j)) (HPow.hPow (OfNat.ofNat 2) (HPow.hPow n C)))
+                    (Eq (q x) (Finset.sum Finset.univ (fun (j : Fin r) => HSMul.hSMul (z j) (W j)))))))))))) :=
+  _
+
+theorem Cyclic.theorem_8_4 :
+  Exists
+    (fun (C : Nat) =>
+    forall (H V : Type 0) [inst._@.DenomRankLog.1911008014._hygCtx._hyg.66 : AddCommGroup H]
+      [inst._@.DenomRankLog.1911008014._hygCtx._hyg.69 : Fintype H]
+      [inst._@.DenomRankLog.1911008014._hygCtx._hyg.72 : AddCommGroup V]
+      [inst._@.DenomRankLog.1911008014._hygCtx._hyg.75 : Module Rat V] (A : H → Prop) (q : H → V) (d : Nat)
+      (K M B : Real) (P : Fin d → V),
+    LE.le (OfNat.ofNat 2) K → LE.le (OfNat.ofNat 1) M → LE.le (OfNat.ofNat 1) B → LE.le
+        (Nat.cast (Cyclic.symbols A q)) M →
+    LE.le (HDiv.hDiv (HPow.hPow (Cyclic.Counting.size H) (OfNat.ofNat 4)) K)
+        (Cyclic.Counting.num
+          (fun (u : Cyclic.Cube.Box H) =>
+          And (Cyclic.Cube.internal A u)
+            (Exists
+              (fun (z : Fin d → Int) =>
+              And (forall (j : Fin d), LE.le (abs (Int.cast (z j))) B)
+                (Eq (Cyclic.Cube.delta q u)
+                  (Finset.sum Finset.univ (fun (j : Fin d) => HSMul.hSMul (z j) (P j)))))))) →
+    Exists
+      (fun (r : Nat) =>
+      And
+        (LE.le (Nat.cast r)
+          (HAdd.hAdd (Nat.cast d)
+            (HMul.hMul (Nat.cast C)
+              (HPow.hPow (Real.logb (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) K)) (OfNat.ofNat 2)))))
+        (Exists
+          (fun (W : Fin r → V) =>
+          Exists
+            (fun (S : Finset H) =>
+            And (LE.le (HDiv.hDiv (Cyclic.Counting.size H) (HPow.hPow K C)) (Cyclic.Cube.len S))
+              (forall (x : H),
+              Membership.mem S x → And (A x)
+                (Exists
+                  (fun (z : Fin r → Int) =>
+                  And
+                    (forall (j : Fin r),
+                    LE.le (abs (Int.cast (z j)))
+                      (HPow.hPow (OfNat.ofNat 2)
+                        (HPow.hPow
+                          (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 2) (Nat.cast d))
+                            (Real.logb (OfNat.ofNat 2) (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) B) M) K))) C)))
+                    (Eq (q x) (Finset.sum Finset.univ (fun (j : Fin r) => HSMul.hSMul (z j) (W j)))))))))))) :=
+  _
+
+theorem Cyclic.theorem_8_4_sharp (L S R : Nat) :
+  Exists
+    (fun (K : Nat) =>
+    And (LT.lt R K)
+      (And (LE.le (OfNat.ofNat 2) K)
+        (Exists
+          (fun (p : Nat) =>
+          Exists
+            (fun (hp : Nat.Prime p) =>
+            Exists
+              (fun (A : ZMod p → Prop) =>
+              Exists
+                (fun (q : ZMod p → Int) =>
+                And
+                  (forall (t : Cyclic.Cube.Box (ZMod p)),
+                  Cyclic.Cube.internal A t → Eq (Cyclic.Cube.delta q t) (OfNat.ofNat 0))
+                  (And
+                    (LE.le (HDiv.hDiv (HPow.hPow (Cyclic.Counting.size (ZMod p)) (OfNat.ofNat 4)) (Nat.cast K))
+                      (Cyclic.Cube.cubeCount A (fun (x : ZMod p) => Int.cast (q x))))
+                    (forall (d : Nat) (P : Fin d → Rat) (T : Finset (ZMod p)),
+                    LE.le (HDiv.hDiv (Cyclic.Counting.size (ZMod p)) (HPow.hPow (Nat.cast K) L)) (Cyclic.Cube.len T) →
+                    (forall (x : ZMod p),
+                      Membership.mem T x → And (A x)
+                        (Cyclic.Denom.Exact.IBox (Cyclic.DescentSharp.sideBits (Cyclic.symbols A q) K S) P
+                          (Int.cast (q x)))) →
+                    LE.le (HPow.hPow (Nat.log (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) K)) (OfNat.ofNat 2))
+                      (HMul.hMul (OfNat.ofNat 625) d)))))))))) :=
+  _
+
+theorem Cyclic.interval_U4 :
+  Exists
+    (fun (C : Nat) =>
+    And (LE.le (OfNat.ofNat 1) C)
+      (forall (N : Nat) [inst._@.IntervalU4.527617287._hygCtx._hyg.25 : NeZero N] (δ : Real),
+      LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfNat.ofNat 1) → (forall (f : ZMod N → Complex),
+      (forall (x : ZMod N), LE.le (Norm.norm (f x)) (OfNat.ofNat 1)) → LE.le δ
+          (Cyclic.Interval.U (OfNat.ofNat 4) f) →
+      Exists
+        (fun (d : Nat) =>
+        And
+          (LE.le (Nat.cast d)
+            (HMul.hMul (Nat.cast C) (HPow.hPow (Real.logb (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) δ)) C)))
+          (Exists
+            (fun (G : Cyclic.Coord.Model d) =>
+            And (Cyclic.Coord.Model.Realized G)
+              (Exists
+                (fun (g : Cyclic.Coord.Model.Point G) =>
+                And (Membership.mem (Cyclic.Coord.Model.lattice G) (HPow.hPow g (HMul.hMul (OfNat.ofNat 8) N)))
+                  (Exists
+                    (fun (F : Cyclic.Coord.Model.Space G → Complex) =>
+                    Exists
+                      (fun (A : NNReal) =>
+                      Exists
+                        (fun (L : NNReal) =>
+                        And (LE.le (HAdd.hAdd A L) (OfNat.ofNat 1))
+                          (And (forall (x : Cyclic.Coord.Model.Space G), LE.le (Norm.norm (F x)) (NNReal.toReal A))
+                            (And (LipschitzWith L F)
+                              (And (Cyclic.Coord.Model.WordLipschitz G L F)
+                                (LE.le (HPow.hPow (HDiv.hDiv δ (OfNat.ofNat 2)) C)
+                                  (Norm.norm
+                                    (Finset.expect Finset.univ
+                                      (fun (n : ZMod N) =>
+                                      HMul.hMul (f n)
+                                        (F (QuotientGroup.mk (HPow.hPow g (ZMod.val n))))))))))))))))))))))) :=
+  _
+
+theorem Cyclic.corollary_universal :
+  Exists
+    (fun (C : Nat) =>
+    forall (H J : Type 0) [inst._@.UniversalCubes.212757371._hygCtx._hyg.25 : AddCommGroup H]
+      [inst._@.UniversalCubes.212757371._hygCtx._hyg.28 : Fintype H] (A : H → Prop) (colour : H → J)
+      (E : Cyclic.Cube.Box H → Prop) (K M : Real),
+    LE.le (OfNat.ofNat 2) K → LE.le (OfNat.ofNat 1) M → LE.le (Nat.cast (Cyclic.symbols A colour)) M →
+    (forall (u : Cyclic.Cube.Box H), E u → Cyclic.Cube.internal A u) → LE.le
+        (HDiv.hDiv (HPow.hPow (Cyclic.Counting.size H) (OfNat.ofNat 4)) K) (Cyclic.Counting.num E) →
+    Exists
+      (fun (S : Finset H) =>
+      Exists
+        (fun (r : Nat) =>
+        Exists
+          (fun (z : Fin r → H → Int) =>
+          And (forall (x : H), Membership.mem S x → A x)
+            (And (LE.le (HDiv.hDiv (Cyclic.Counting.size H) (HPow.hPow K C)) (Cyclic.Cube.len S))
+              (And
+                (LE.le (Nat.cast r)
+                  (HMul.hMul (Nat.cast C)
+                    (HPow.hPow (Real.logb (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) K)) (OfNat.ofNat 2))))
+                (And
+                  (forall (i : Fin r) (x : H),
+                  LE.le (abs (Int.cast (z i x)))
+                    (HPow.hPow (OfNat.ofNat 2)
+                      (HPow.hPow
+                        (HAdd.hAdd (OfNat.ofNat 2)
+                          (Real.logb (OfNat.ofNat 2) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) M) K))) C)))
+                  (forall (f : H → Rat),
+                  Cyclic.Admissible A colour E f → Exists
+                    (fun (c : Fin r → Rat) =>
+                    forall (x : H),
+                    Membership.mem S x → Eq (f x)
+                      (Finset.sum Finset.univ (fun (i : Fin r) => HMul.hMul (c i) (Int.cast (z i x))))))))))))) :=
+  _
+
+theorem Cyclic.DescentSide.sharp (n L : Nat) (hn : LE.le (OfNat.ofNat 2) n) :
+  And (LT.lt n (Cyclic.DescentSharp.loss n))
+    (And
+      (LE.le
+        (HPow.hPow (Nat.log (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Cyclic.DescentSharp.loss n))) (OfNat.ofNat 2))
+        (HMul.hMul (OfNat.ofNat 625) (HPow.hPow n (OfNat.ofNat 2))))
+      (Exists
+        (fun (p : Nat) =>
+        Exists
+          (fun (hp : Nat.Prime p) =>
+          And
+            (LE.le p
+              (HPow.hPow (OfNat.ofNat 2) (Cyclic.DescentSharp.primeBits n (HAdd.hAdd (HAdd.hAdd L n) (OfNat.ofNat 1)))))
+            (Exists
+              (fun (A : ZMod p → Prop) =>
+              forall (B : Nat),
+              Exists
+                (fun (q : ZMod p → Int) =>
+                And
+                  (forall (t : Cyclic.Cube.Box (ZMod p)),
+                  Cyclic.Cube.internal A t → Eq (Cyclic.Cube.delta q t) (OfNat.ofNat 0))
+                  (And
+                    (LE.le
+                      (HDiv.hDiv (HPow.hPow (Cyclic.Counting.size (ZMod p)) (OfNat.ofNat 4))
+                        (Nat.cast (Cyclic.DescentSharp.loss n)))
+                      (Cyclic.Cube.cubeCount A (fun (x : ZMod p) => Int.cast (q x))))
+                    (And (LE.le (HPow.hPow (Cyclic.DescentSide.radix n L) n) (Cyclic.symbols A q))
+                      (And (LE.le (Cyclic.symbols A q) (HPow.hPow (Cyclic.DescentSide.radix n L) (HAdd.hAdd n n)))
+                        (And
+                          (Cyclic.DescentSharp.Forces A q (Cyclic.DescentSharp.bits n) L B
+                            (HPow.hPow n (OfNat.ofNat 2))) (Cyclic.DescentSide.Tradeoff n L A q)))))))))))) :=
+  _
+
+theorem Cyclic.DescentSide.sharp_log (L S R : Nat) :
+  Exists
+    (fun (n : Nat) =>
+    And (LT.lt R n)
+      (And (LT.lt n (Cyclic.DescentSharp.loss n))
+        (Exists
+          (fun (p : Nat) =>
+          Exists
+            (fun (hp : Nat.Prime p) =>
+            Exists
+              (fun (A : ZMod p → Prop) =>
+              Exists
+                (fun (q : ZMod p → Int) =>
+                And
+                  (forall (t : Cyclic.Cube.Box (ZMod p)),
+                  Cyclic.Cube.internal A t → Eq (Cyclic.Cube.delta q t) (OfNat.ofNat 0))
+                  (And
+                    (LE.le
+                      (HDiv.hDiv (HPow.hPow (Cyclic.Counting.size (ZMod p)) (OfNat.ofNat 4))
+                        (Nat.cast (Cyclic.DescentSharp.loss n)))
+                      (Cyclic.Cube.cubeCount A (fun (x : ZMod p) => Int.cast (q x))))
+                    (And (LE.le (HPow.hPow (Cyclic.DescentSide.radix n L) n) (Cyclic.symbols A q))
+                      (And (LE.le (Cyclic.symbols A q) (HPow.hPow (Cyclic.DescentSide.radix n L) (HAdd.hAdd n n)))
+                        (And (Cyclic.DescentSide.Tradeoff n L A q)
+                          (forall (d : Nat) (P : Fin d → Rat) (U : Finset (ZMod p)),
+                          LE.le
+                              (HDiv.hDiv (Cyclic.Counting.size (ZMod p))
+                                (HPow.hPow (Nat.cast (Cyclic.DescentSharp.loss n)) L)) (Cyclic.Cube.len U) →
+                          (forall (x : ZMod p),
+                            Membership.mem U x → And (A x)
+                              (Cyclic.Denom.Exact.IBox
+                                (Cyclic.DescentSharp.sideBits (Cyclic.symbols A q) (Cyclic.DescentSharp.loss n) S) P
+                                (Int.cast (q x)))) →
+                          LE.le
+                            (HPow.hPow
+                              (Nat.log (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Cyclic.DescentSharp.loss n)))
+                              (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 625) d))))))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
