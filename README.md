@@ -60,3 +60,5 @@ Andrew Kean Gao is the author of the paper. AI systems contributed to the mathem
   url = {https://github.com/andrewgcodes/sharp-cyclic-gowers-lean}
 }
 ```
+
+[link](https://andrew.md/papers/sharp-cyclic-gowers)
